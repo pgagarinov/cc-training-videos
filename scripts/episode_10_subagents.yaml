@@ -1,0 +1,243 @@
+# Episode 10: Subagents - INTERACTIVE VERSION
+title: "Claude Code Tutorial - Part 10: Subagents"
+description: "Using subagents for parallel and complex tasks"
+
+voice:
+  provider: edge-tts
+  name: en-GB-SoniaNeural
+  rate: "+0%"
+
+terminal:
+  width: 1200
+  height: 700
+  font_size: 18
+  theme: "Catppuccin Mocha"
+
+segments:
+  - id: intro
+    narration: |
+      Subagents are separate Claude instances with their own context.
+      They handle exploration and research without filling your main session.
+      Let's learn how to use them effectively.
+    duration: 9
+    terminal:
+      show: false
+
+  - id: create_project
+    narration: |
+      Let's create a demo project with some files.
+    duration: 4
+    terminal:
+      commands:
+        - type: "mkdir -p /tmp/demo-project/src"
+          pause: 1
+        - type: "cat > /tmp/demo-project/src/main.py << 'EOF'\ndef main():\n    print(\"Hello\")\n\nif __name__ == \"__main__\":\n    main()\nEOF"
+          pause: 2
+        - type: "cat > /tmp/demo-project/src/utils.py << 'EOF'\ndef add(a, b):\n    return a + b\n\ndef multiply(a, b):\n    return a * b\nEOF"
+          pause: 2
+
+  - id: start_session
+    narration: |
+      Let's start Claude in this project directory.
+    duration: 4
+    terminal:
+      commands:
+        - type: "claude --cwd /tmp/demo-project"
+          pause: 5
+
+  - id: what_are_subagents
+    narration: |
+      A subagent is spawned to handle specific tasks.
+      It reads files, searches, and analyzes in its own context.
+      Only the summary comes back to you.
+    duration: 8
+    terminal:
+      commands:
+        - type: "What are subagents in Claude Code and how do they work?"
+          pause: 10
+
+  - id: context_benefit
+    narration: |
+      The key benefit is context efficiency.
+      Subagents can read 20 files but only return a summary.
+      Your context grows by just the summary size.
+    duration: 8
+    terminal:
+      commands:
+        - type: "How do subagents help with context efficiency?"
+          pause: 10
+
+  - id: subagent_types
+    narration: |
+      There are different subagent types.
+      Explore for codebase exploration.
+      Plan for architecture planning.
+      General-purpose for complex multi-step tasks.
+    duration: 8
+    terminal:
+      commands:
+        - type: "What are the different subagent types available?"
+          pause: 10
+
+  - id: explore_type
+    narration: |
+      The Explore subagent is for codebase exploration.
+      It has read, glob, and grep tools.
+      Fast for finding and understanding code.
+    duration: 7
+    terminal:
+      commands:
+        - type: "What can the Explore subagent do?"
+          pause: 8
+
+  - id: run_exploration
+    narration: |
+      Ask Claude to explore the project.
+      A subagent will do the exploration.
+    duration: 6
+    terminal:
+      commands:
+        - type: "Explore this project and tell me what it does"
+          pause: 12
+
+  - id: search_patterns
+    narration: |
+      Search across the codebase.
+      Subagents find patterns without filling your context.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Search for all function definitions in this project"
+          pause: 10
+
+  - id: plan_type
+    narration: |
+      The Plan subagent is for architecture planning.
+      It has access to all tools.
+      Good for designing implementation approaches.
+    duration: 7
+    terminal:
+      commands:
+        - type: "When should I use the Plan subagent?"
+          pause: 8
+
+  - id: general_type
+    narration: |
+      General-purpose subagents handle complex multi-step tasks.
+      They can do almost anything Claude can do.
+    duration: 5
+    terminal:
+      commands:
+        - type: "What are general-purpose subagents good for?"
+          pause: 8
+
+  - id: trigger_subagent
+    narration: |
+      Subagents are triggered automatically for appropriate tasks.
+      Search and exploration requests often spawn subagents.
+    duration: 6
+    terminal:
+      commands:
+        - type: "How do I trigger a subagent?"
+          pause: 8
+
+  - id: good_use_cases
+    narration: |
+      Subagents are good for exploration, pattern searching, research, and parallel tasks.
+      Any task requiring reading many files.
+    duration: 7
+    terminal:
+      commands:
+        - type: "List 5 good use cases for subagents"
+          pause: 10
+
+  - id: main_session_tasks
+    narration: |
+      Keep some tasks in your main session.
+      Actual editing, interactive decisions, and dependent operations.
+    duration: 6
+    terminal:
+      commands:
+        - type: "What tasks should stay in the main session instead of using subagents?"
+          pause: 10
+
+  - id: parallel_subagents
+    narration: |
+      Multiple subagents can run in parallel.
+      Analyze different areas simultaneously.
+    duration: 6
+    terminal:
+      commands:
+        - type: "Can subagents run in parallel? Give an example"
+          pause: 10
+
+  - id: subagent_results
+    narration: |
+      Subagent results come back as summaries.
+      You get the key findings without the full exploration logs.
+    duration: 6
+    terminal:
+      commands:
+        - type: "What do subagent results look like?"
+          pause: 8
+
+  - id: practical_workflow
+    narration: |
+      Here's a practical workflow.
+      Ask Claude to research, let subagents explore, then work with the summary.
+    duration: 7
+    terminal:
+      commands:
+        - type: "Describe a workflow that uses subagents effectively"
+          pause: 10
+
+  - id: subagent_models
+    narration: |
+      Subagents can use different models.
+      Haiku for quick searches, Sonnet for complex analysis.
+      Claude optimizes this automatically.
+    duration: 7
+    terminal:
+      commands:
+        - type: "Do subagents use the same model as the main session?"
+          pause: 10
+
+  - id: best_practices
+    narration: |
+      Subagent best practices.
+      Use them for exploration and research.
+      Keep editing in your main session.
+      Let Claude decide when to spawn them.
+    duration: 8
+    terminal:
+      commands:
+        - type: "What are best practices for using subagents?"
+          pause: 10
+
+  - id: exit_session
+    narration: |
+      Let's exit and clean up.
+    duration: 3
+    terminal:
+      commands:
+        - type: "/exit"
+          pause: 3
+
+  - id: cleanup
+    narration: |
+      Clean up our demo project.
+    duration: 3
+    terminal:
+      commands:
+        - type: "rm -rf /tmp/demo-project"
+          pause: 2
+
+  - id: outro
+    narration: |
+      You now understand subagents.
+      They explore and research with their own context.
+      Your main session stays lean and efficient.
+      In the next episode, we'll cover multimodal features.
+    duration: 9
+    terminal:
+      show: false

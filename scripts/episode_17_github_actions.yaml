@@ -1,0 +1,250 @@
+# Episode 17: GitHub Actions - INTERACTIVE VERSION
+title: "Claude Code Tutorial - Part 17: GitHub Actions"
+description: "Automated PR reviews and issue triage"
+
+voice:
+  provider: edge-tts
+  name: en-GB-SoniaNeural
+  rate: "+0%"
+
+terminal:
+  width: 1200
+  height: 700
+  font_size: 18
+  theme: "Catppuccin Mocha"
+
+segments:
+  - id: intro
+    narration: |
+      Claude Code integrates with GitHub Actions.
+      Automate PR reviews, issue triage, and security scanning.
+      Let's set up these workflows.
+    duration: 7
+    terminal:
+      show: false
+
+  - id: workflow_directory
+    narration: |
+      Workflows live in .github/workflows.
+      Each YAML file defines a workflow.
+    duration: 5
+    terminal:
+      commands:
+        - type: "mkdir -p /tmp/myrepo/.github/workflows"
+          pause: 2
+        - type: "ls -la /tmp/myrepo/.github/"
+          pause: 3
+
+  - id: start_session
+    narration: |
+      Let's start Claude to learn about GitHub Actions integration.
+    duration: 4
+    terminal:
+      commands:
+        - type: "claude --cwd /tmp/myrepo"
+          pause: 5
+
+  - id: overview
+    narration: |
+      The claude-code-action runs Claude on your repository.
+      It uses your Anthropic API key stored as a secret.
+    duration: 5
+    terminal:
+      commands:
+        - type: "What is the claude-code-action for GitHub?"
+          pause: 10
+
+  - id: what_can_it_do
+    narration: |
+      The action can review pull requests, triage issues, and scan for security vulnerabilities.
+    duration: 5
+    terminal:
+      commands:
+        - type: "What can the claude-code-action do?"
+          pause: 10
+
+  - id: setup_intro
+    narration: |
+      Let's understand the setup process.
+      First, you need an Anthropic API key as a secret.
+    duration: 5
+    terminal:
+      commands:
+        - type: "How do I set up the claude-code-action?"
+          pause: 10
+
+  - id: pr_review_workflow
+    narration: |
+      Let's create a PR review workflow.
+      Claude will review every pull request automatically.
+    duration: 6
+    terminal:
+      commands:
+        - type: "Create .github/workflows/claude-review.yml that uses claude-code-action to review pull requests"
+          pause: 15
+
+  - id: view_pr_workflow
+    narration: |
+      Let's see what was created.
+    duration: 3
+    terminal:
+      commands:
+        - type: "Show me .github/workflows/claude-review.yml"
+          pause: 8
+
+  - id: pr_review_permissions
+    narration: |
+      Notice the permissions block.
+      The action needs read access to contents and write access to pull requests.
+    duration: 6
+    terminal:
+      commands:
+        - type: "What permissions does the claude-code-action need for PR reviews?"
+          pause: 10
+
+  - id: issue_triage_workflow
+    narration: |
+      Next, let's set up issue triage.
+      Claude categorizes and labels new issues.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Create .github/workflows/issue-triage.yml that uses claude-code-action to triage new issues"
+          pause: 12
+
+  - id: triage_benefits
+    narration: |
+      Issue triage provides automatic labeling based on content.
+      It suggests similar issues and routes to the right team.
+    duration: 6
+    terminal:
+      commands:
+        - type: "What does Claude look for when triaging issues?"
+          pause: 10
+
+  - id: security_review_workflow
+    narration: |
+      Now let's add security reviews.
+      A separate workflow focused on vulnerabilities.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Create .github/workflows/security-review.yml with a custom prompt focused on security issues"
+          pause: 12
+
+  - id: custom_prompts
+    narration: |
+      Custom prompts focus the review.
+      Tell Claude exactly what to look for.
+    duration: 5
+    terminal:
+      commands:
+        - type: "How do I customize the claude-code-action prompt?"
+          pause: 10
+
+  - id: list_workflows
+    narration: |
+      Let's see all our workflows.
+    duration: 4
+    terminal:
+      commands:
+        - type: "List all files in .github/workflows/"
+          pause: 6
+
+  - id: path_filters
+    narration: |
+      Filter by file paths.
+      Only run on changes to specific directories.
+    duration: 5
+    terminal:
+      commands:
+        - type: "How do I filter GitHub Actions by file path?"
+          pause: 10
+
+  - id: scheduled_audits
+    narration: |
+      Schedule regular audits.
+      Run weekly security scans on your codebase.
+    duration: 5
+    terminal:
+      commands:
+        - type: "How do I schedule a weekly security audit with claude-code-action?"
+          pause: 10
+
+  - id: mode_options
+    narration: |
+      The mode option controls behavior.
+      Review for PR comments, triage for issue labeling.
+    duration: 5
+    terminal:
+      commands:
+        - type: "What modes are available in claude-code-action?"
+          pause: 10
+
+  - id: cost_management
+    narration: |
+      Manage API costs carefully.
+      Use path filters and choose appropriate models.
+    duration: 5
+    terminal:
+      commands:
+        - type: "How do I manage API costs with claude-code-action?"
+          pause: 10
+
+  - id: error_handling
+    narration: |
+      Handle errors in workflows.
+      Don't block merges on action failures.
+    duration: 5
+    terminal:
+      commands:
+        - type: "How should I handle errors in claude-code-action workflows?"
+          pause: 10
+
+  - id: best_practices
+    narration: |
+      Best practices for GitHub Actions integration.
+      Keep API keys in secrets, filter by paths, start with review.
+    duration: 6
+    terminal:
+      commands:
+        - type: "What are best practices for claude-code-action?"
+          pause: 10
+
+  - id: integration_benefits
+    narration: |
+      Integration benefits.
+      Every PR gets reviewed, issues are triaged, security is checked.
+    duration: 6
+    terminal:
+      commands:
+        - type: "What are the benefits of integrating Claude with GitHub Actions?"
+          pause: 10
+
+  - id: exit_session
+    narration: |
+      Let's exit and clean up.
+    duration: 3
+    terminal:
+      commands:
+        - type: "/exit"
+          pause: 3
+
+  - id: cleanup
+    narration: |
+      Clean up our demo workflows.
+    duration: 3
+    terminal:
+      commands:
+        - type: "rm -rf /tmp/myrepo"
+          pause: 2
+
+  - id: outro
+    narration: |
+      GitHub Actions automates code quality at scale.
+      Set up PR reviews, issue triage, and security scans.
+      Every change gets reviewed automatically.
+      In the next episode, we'll cover best practices for Claude Code overall.
+    duration: 9
+    terminal:
+      show: false

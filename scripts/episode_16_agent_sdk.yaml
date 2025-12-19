@@ -1,0 +1,228 @@
+# Episode 16: Claude Agent SDK - INTERACTIVE VERSION
+title: "Claude Code Tutorial - Part 16: Agent SDK"
+description: "Programmatic control with the Python SDK"
+
+voice:
+  provider: edge-tts
+  name: en-GB-SoniaNeural
+  rate: "+0%"
+
+terminal:
+  width: 1200
+  height: 700
+  font_size: 18
+  theme: "Catppuccin Mocha"
+
+segments:
+  - id: intro
+    narration: |
+      The Claude Agent SDK lets you control Claude Code from Python.
+      It's perfect for automation, CI/CD integration, and building custom tools.
+      Let's learn how to install it and use it effectively.
+    duration: 8
+    terminal:
+      show: false
+
+  - id: start_session
+    narration: |
+      Let's start Claude to learn about the SDK.
+    duration: 4
+    terminal:
+      commands:
+        - type: "claude"
+          pause: 5
+
+  - id: what_is_sdk
+    narration: |
+      The SDK provides programmatic access to Claude Code.
+      It uses the same authentication as the CLI.
+    duration: 6
+    terminal:
+      commands:
+        - type: "What is the Claude Agent SDK and what can I do with it?"
+          pause: 12
+
+  - id: installation
+    narration: |
+      Let's understand the installation process.
+    duration: 5
+    terminal:
+      commands:
+        - type: "How do I install the Claude Agent SDK?"
+          pause: 8
+
+  - id: sdk_components
+    narration: |
+      The SDK has three main components.
+      The query function, ClaudeSDKClient, and ClaudeCodeOptions.
+    duration: 6
+    terminal:
+      commands:
+        - type: "What are the main components of the Claude Agent SDK?"
+          pause: 10
+
+  - id: basic_query
+    narration: |
+      Let's understand how to write a basic query.
+      The SDK uses async/await.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Show me a basic SDK query example using async/await"
+          pause: 12
+
+  - id: query_with_options
+    narration: |
+      You can add options to customize the query.
+      Set the working directory, model, and permission mode.
+    duration: 6
+    terminal:
+      commands:
+        - type: "How do I add options like cwd and permission_mode to SDK queries?"
+          pause: 10
+
+  - id: permission_modes
+    narration: |
+      Permission mode controls how the SDK handles tool calls.
+      Default asks for confirmation, bypass runs without asking.
+    duration: 6
+    terminal:
+      commands:
+        - type: "What are the permission modes in the Claude Agent SDK?"
+          pause: 10
+
+  - id: practical_uses
+    narration: |
+      Let's explore practical use cases.
+    duration: 4
+    terminal:
+      commands:
+        - type: "What are some practical uses for the Claude Agent SDK?"
+          pause: 10
+
+  - id: code_reviewer
+    narration: |
+      Here's a batch code reviewer example.
+      It reviews all Python files in a directory.
+    duration: 6
+    terminal:
+      commands:
+        - type: "Write a Python SDK script that reviews all Python files in a directory"
+          pause: 14
+
+  - id: doc_generator
+    narration: |
+      An automated documentation generator.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Write an SDK script that generates documentation for a file"
+          pause: 12
+
+  - id: security_scanner
+    narration: |
+      A security scanner that checks for vulnerabilities.
+    duration: 5
+    terminal:
+      commands:
+        - type: "How would I build a security scanner with the SDK?"
+          pause: 10
+
+  - id: streaming_output
+    narration: |
+      The SDK streams output by default.
+      You can process messages as they arrive.
+    duration: 5
+    terminal:
+      commands:
+        - type: "How does streaming work in the Claude Agent SDK?"
+          pause: 8
+
+  - id: error_handling
+    narration: |
+      Handle errors gracefully.
+      Catch exceptions and retry if needed.
+    duration: 5
+    terminal:
+      commands:
+        - type: "How do I handle errors and retries in the SDK?"
+          pause: 10
+
+  - id: parallel_queries
+    narration: |
+      Run multiple queries in parallel.
+      Use asyncio gather for concurrent execution.
+    duration: 5
+    terminal:
+      commands:
+        - type: "How do I run multiple SDK queries in parallel?"
+          pause: 10
+
+  - id: configuration_options
+    narration: |
+      Let's review all configuration options.
+    duration: 4
+    terminal:
+      commands:
+        - type: "What configuration options does ClaudeCodeOptions support?"
+          pause: 10
+
+  - id: system_prompt_option
+    narration: |
+      The system prompt option adds custom instructions.
+      Use it to set behavior for all queries.
+    duration: 5
+    terminal:
+      commands:
+        - type: "How do I add a system prompt to SDK queries?"
+          pause: 8
+
+  - id: max_turns
+    narration: |
+      The max turns option limits conversation length.
+      Useful for preventing runaway costs.
+    duration: 5
+    terminal:
+      commands:
+        - type: "What does the max_turns option do in the SDK?"
+          pause: 8
+
+  - id: cli_vs_sdk
+    narration: |
+      When should you use CLI vs SDK?
+      CLI for interactive work, SDK for automation.
+    duration: 5
+    terminal:
+      commands:
+        - type: "When should I use the Claude CLI vs the Agent SDK?"
+          pause: 10
+
+  - id: best_practices
+    narration: |
+      SDK best practices.
+      Use bypass permissions for automation.
+      Handle errors and implement retries.
+    duration: 6
+    terminal:
+      commands:
+        - type: "What are best practices for using the Claude Agent SDK?"
+          pause: 10
+
+  - id: exit_session
+    narration: |
+      Let's exit the session.
+    duration: 3
+    terminal:
+      commands:
+        - type: "/exit"
+          pause: 3
+
+  - id: outro
+    narration: |
+      The SDK opens up powerful automation possibilities.
+      Use it for batch processing, code review, testing, and more.
+      Integrate it into your development workflow.
+      In the next episode, we'll cover GitHub Actions integration.
+    duration: 9
+    terminal:
+      show: false

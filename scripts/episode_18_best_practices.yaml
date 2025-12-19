@@ -1,0 +1,299 @@
+# Episode 18: Best Practices - INTERACTIVE VERSION
+title: "Claude Code Tutorial - Part 18: Best Practices"
+description: "Tips and techniques for getting the most out of Claude Code"
+
+voice:
+  provider: edge-tts
+  name: en-GB-SoniaNeural
+  rate: "+0%"
+
+terminal:
+  width: 1200
+  height: 700
+  font_size: 18
+  theme: "Catppuccin Mocha"
+
+segments:
+  - id: intro
+    narration: |
+      Let's wrap up with best practices for Claude Code.
+      These tips will help you work more efficiently.
+      We'll cover what to do, what to avoid, and productivity techniques.
+    duration: 8
+    terminal:
+      show: false
+
+  - id: start_session
+    narration: |
+      Let's start Claude to explore best practices.
+    duration: 4
+    terminal:
+      commands:
+        - type: "claude"
+          pause: 5
+
+  - id: overview
+    narration: |
+      Let's ask Claude for general best practices.
+    duration: 4
+    terminal:
+      commands:
+        - type: "What are the most important best practices for using Claude Code?"
+          pause: 12
+
+  - id: do_claudemd
+    narration: |
+      Create a CLAUDE.md for every project.
+      This gives Claude persistent context.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Why should I create a CLAUDE.md file for my project?"
+          pause: 10
+
+  - id: do_specific
+    narration: |
+      Be specific in your requests.
+      Vague prompts get vague results.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Give me 3 examples of vague prompts vs specific prompts"
+          pause: 12
+
+  - id: do_plan
+    narration: |
+      Use slash plan for complex changes.
+      Get Claude's approach before implementation.
+    duration: 5
+    terminal:
+      commands:
+        - type: "When should I use /plan mode vs just asking to implement something?"
+          pause: 10
+
+  - id: plan_benefits
+    narration: |
+      Plan mode helps with architectural decisions.
+      You can refine the approach before writing code.
+    duration: 5
+    terminal:
+      commands:
+        - type: "What are the benefits of using /plan mode?"
+          pause: 10
+
+  - id: do_fresh_sessions
+    narration: |
+      Start fresh sessions for new tasks.
+      Don't carry context from unrelated work.
+    duration: 5
+    terminal:
+      commands:
+        - type: "When should I start a new session vs continue an existing one?"
+          pause: 10
+
+  - id: do_subagents
+    narration: |
+      Let subagents handle exploration.
+      They use their own context.
+    duration: 5
+    terminal:
+      commands:
+        - type: "How do subagents help with context management?"
+          pause: 10
+
+  - id: do_review
+    narration: |
+      Always review generated code.
+      Understand changes before committing.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Why is it important to review code Claude generates?"
+          pause: 10
+
+  - id: do_commands
+    narration: |
+      Create custom commands for repetitive workflows.
+      Review, test, PR commands save time.
+    duration: 5
+    terminal:
+      commands:
+        - type: "What custom commands should I create for my project?"
+          pause: 10
+
+  - id: dont_intro
+    narration: |
+      Now let's cover what to avoid.
+    duration: 3
+    terminal:
+      commands:
+        - type: "What are common mistakes when using Claude Code?"
+          pause: 12
+
+  - id: dont_full_files
+    narration: |
+      Don't read entire large files unnecessarily.
+      Request specific sections or use search.
+    duration: 5
+    terminal:
+      commands:
+        - type: "How should I handle large files in Claude Code?"
+          pause: 10
+
+  - id: dont_vague
+    narration: |
+      Don't give vague prompts.
+      Fix this and make it better are too ambiguous.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Why do vague prompts lead to poor results?"
+          pause: 10
+
+  - id: dont_forget_compact
+    narration: |
+      Don't forget slash compact in long sessions.
+      Monitor context usage regularly.
+    duration: 5
+    terminal:
+      commands:
+        - type: "How do I know when to use /compact?"
+          pause: 10
+
+  - id: context_management
+    narration: |
+      Context management is crucial.
+      Check usage with slash status.
+    duration: 5
+    terminal:
+      commands:
+        - type: "List 5 context management best practices"
+          pause: 12
+
+  - id: productivity_intro
+    narration: |
+      Let's cover productivity tips.
+    duration: 3
+    terminal:
+      commands:
+        - type: "What are the best productivity tips for Claude Code?"
+          pause: 12
+
+  - id: tip_templates
+    narration: |
+      Use templates in CLAUDE.md.
+      Show Claude your preferred patterns.
+    duration: 5
+    terminal:
+      commands:
+        - type: "How do I add code templates to CLAUDE.md?"
+          pause: 10
+
+  - id: tip_shortcuts
+    narration: |
+      Use keyboard shortcuts.
+      Control C to interrupt, arrows for history.
+    duration: 5
+    terminal:
+      commands:
+        - type: "What are the most useful keyboard shortcuts?"
+          pause: 10
+
+  - id: workflow_exploring
+    narration: |
+      When exploring unfamiliar code.
+      Let Claude search and summarize.
+    duration: 5
+    terminal:
+      commands:
+        - type: "How do I explore an unfamiliar codebase with Claude?"
+          pause: 10
+
+  - id: workflow_debugging
+    narration: |
+      For debugging.
+      Share error messages, be specific about the problem.
+    duration: 5
+    terminal:
+      commands:
+        - type: "What is the best way to debug with Claude Code?"
+          pause: 10
+
+  - id: workflow_features
+    narration: |
+      For implementing features.
+      Use plan mode first, break into steps.
+    duration: 5
+    terminal:
+      commands:
+        - type: "What is the best workflow for implementing a new feature?"
+          pause: 10
+
+  - id: team_practices
+    narration: |
+      Team best practices.
+      Commit CLAUDE.md and custom commands.
+    duration: 5
+    terminal:
+      commands:
+        - type: "What should teams do to get the most out of Claude Code?"
+          pause: 10
+
+  - id: quick_ref_commands
+    narration: |
+      Essential session commands.
+    duration: 5
+    terminal:
+      commands:
+        - type: "List the 5 most important slash commands"
+          pause: 10
+
+  - id: resources
+    narration: |
+      For more information, check these resources.
+    duration: 4
+    terminal:
+      commands:
+        - type: "Where can I find Claude Code documentation and resources?"
+          pause: 10
+
+  - id: key_takeaways
+    narration: |
+      Key takeaways for using Claude Code effectively.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Give me the top 5 takeaways for someone starting with Claude Code"
+          pause: 12
+
+  - id: exit_session
+    narration: |
+      Let's exit the session.
+    duration: 3
+    terminal:
+      commands:
+        - type: "/exit"
+          pause: 3
+
+  - id: series_summary
+    narration: |
+      That concludes our Claude Code tutorial series.
+      We've covered the interface, commands, context management,
+      subagents, multimodal features, custom commands, skills,
+      MCP servers, the Agent SDK, GitHub Actions, and best practices.
+    duration: 10
+    terminal:
+      show: false
+
+  - id: outro
+    narration: |
+      Create CLAUDE.md for every project.
+      Be specific in your prompts.
+      Manage context carefully.
+      Use subagents for exploration.
+      Review generated code.
+      Apply these techniques to work more efficiently.
+      Happy coding with Claude Code!
+    duration: 12
+    terminal:
+      show: false

@@ -1,0 +1,313 @@
+# Episode 4: In-Session Slash Commands - INTERACTIVE VERSION
+title: "Claude Code Tutorial - Part 4: Slash Commands"
+description: "Mastering slash commands for session control"
+
+voice:
+  provider: edge-tts
+  name: en-GB-SoniaNeural
+  rate: "+0%"
+
+terminal:
+  width: 1200
+  height: 700
+  font_size: 18
+  theme: "Catppuccin Mocha"
+
+segments:
+  - id: intro
+    narration: |
+      Slash commands control your Claude Code session.
+      They let you check status, manage context, and configure behavior.
+      Let's explore each command inside an interactive session.
+    duration: 8
+    terminal:
+      show: false
+
+  - id: start_session
+    narration: |
+      Let's start Claude and explore the slash commands.
+    duration: 4
+    terminal:
+      commands:
+        - type: "claude"
+          pause: 5
+
+  - id: help_command
+    narration: |
+      Start with slash help to see all available commands.
+      This lists built-in commands and any custom commands.
+    duration: 6
+    terminal:
+      commands:
+        - type: "/help"
+          pause: 10
+
+  - id: status_command
+    narration: |
+      Slash status shows your current session information.
+      Model, context usage, session duration, and more.
+    duration: 6
+    terminal:
+      commands:
+        - type: "/status"
+          pause: 8
+
+  - id: context_command
+    narration: |
+      Slash context shows detailed context window usage.
+      See exactly how your tokens are being used.
+    duration: 6
+    terminal:
+      commands:
+        - type: "/context"
+          pause: 8
+
+  - id: context_explanation
+    narration: |
+      The context breakdown shows system prompt, tools, messages, and free space.
+      This helps you understand when to compact.
+    duration: 7
+    terminal:
+      commands:
+        - type: "Explain what the context output means in simple terms"
+          pause: 10
+
+  - id: model_command
+    narration: |
+      Slash model shows the current model.
+      You can also switch models mid-session.
+    duration: 5
+    terminal:
+      commands:
+        - type: "/model"
+          pause: 6
+
+  - id: config_command
+    narration: |
+      Slash config shows your configuration settings.
+      Permissions, preferences, and behavior options.
+    duration: 5
+    terminal:
+      commands:
+        - type: "/config"
+          pause: 8
+
+  - id: tools_command
+    narration: |
+      Slash tools lists all available tools.
+      These are the capabilities Claude can use.
+    duration: 5
+    terminal:
+      commands:
+        - type: "/tools"
+          pause: 8
+
+  - id: mcp_command
+    narration: |
+      Slash mcp shows connected MCP servers.
+      These extend Claude with external tools.
+    duration: 5
+    terminal:
+      commands:
+        - type: "/mcp"
+          pause: 6
+
+  - id: build_context
+    narration: |
+      Let's build up some context to demonstrate compact.
+      We'll have a short conversation first.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Tell me about Python in 2 sentences"
+          pause: 8
+        - type: "Now tell me about JavaScript in 2 sentences"
+          pause: 8
+        - type: "Compare them briefly"
+          pause: 8
+
+  - id: check_context_before
+    narration: |
+      Let's check our context usage after that conversation.
+    duration: 4
+    terminal:
+      commands:
+        - type: "/context"
+          pause: 6
+
+  - id: compact_command
+    narration: |
+      Slash compact summarizes the conversation to save context.
+      Essential for long sessions.
+    duration: 6
+    terminal:
+      commands:
+        - type: "/compact"
+          pause: 6
+
+  - id: check_context_after
+    narration: |
+      Now let's see the context usage after compacting.
+      It should be reduced.
+    duration: 5
+    terminal:
+      commands:
+        - type: "/context"
+          pause: 6
+
+  - id: compact_usage
+    narration: |
+      Use compact when your context usage gets above 50 percent.
+      It preserves key information while freeing tokens.
+    duration: 6
+    terminal:
+      commands:
+        - type: "What programming languages were we discussing?"
+          pause: 8
+
+  - id: clear_command
+    narration: |
+      Slash clear clears the conversation history entirely.
+      Start fresh within the same session.
+    duration: 5
+    terminal:
+      commands:
+        - type: "/clear"
+          pause: 5
+
+  - id: after_clear
+    narration: |
+      After clear, Claude has no memory of the conversation.
+      Let's verify.
+    duration: 5
+    terminal:
+      commands:
+        - type: "What were we discussing before?"
+          pause: 8
+
+  - id: create_test_file
+    narration: |
+      Let's create a file to demonstrate the add-file command.
+    duration: 4
+    terminal:
+      commands:
+        - type: "Create a file called /tmp/sample.py with a simple greet function"
+          pause: 10
+
+  - id: init_command
+    narration: |
+      Slash init generates a CLAUDE.md file for your project.
+      It analyzes your project and creates configuration.
+    duration: 6
+    terminal:
+      commands:
+        - type: "Explain what /init does and when to use it"
+          pause: 10
+
+  - id: plan_command
+    narration: |
+      Slash plan enters plan mode for complex tasks.
+      Claude creates a plan before implementing.
+    duration: 6
+    terminal:
+      commands:
+        - type: "Explain what /plan mode does and give an example"
+          pause: 12
+
+  - id: plan_benefits
+    narration: |
+      Plan mode is essential for architectural changes.
+      Multi-file refactoring. Complex features.
+      Review the plan before Claude starts work.
+    duration: 8
+    terminal:
+      commands:
+        - type: "When should I use /plan mode? Give me 3 specific examples"
+          pause: 12
+
+  - id: review_command
+    narration: |
+      Slash review examines your current changes.
+      Claude analyzes modified files and provides feedback.
+    duration: 6
+    terminal:
+      commands:
+        - type: "What does /review analyze and how do I use it?"
+          pause: 10
+
+  - id: security_review
+    narration: |
+      Slash security-review focuses on security analysis.
+      It finds vulnerabilities in your code changes.
+    duration: 6
+    terminal:
+      commands:
+        - type: "What security issues does /security-review look for?"
+          pause: 10
+
+  - id: permissions_command
+    narration: |
+      Slash permissions shows or modifies permission settings.
+      Control what Claude can do automatically.
+    duration: 6
+    terminal:
+      commands:
+        - type: "Explain the permission levels in Claude Code"
+          pause: 10
+
+  - id: exit_commands
+    narration: |
+      Slash exit or slash quit ends the session.
+      You can also use Control D.
+    duration: 5
+    terminal:
+      commands:
+        - type: "What are all the ways to exit Claude Code?"
+          pause: 8
+
+  - id: custom_commands_intro
+    narration: |
+      You can create custom slash commands for your project.
+      They appear alongside built-in commands.
+    duration: 6
+    terminal:
+      commands:
+        - type: "How do I create custom slash commands?"
+          pause: 10
+
+  - id: quick_reference
+    narration: |
+      Here's a quick reference of essential slash commands.
+    duration: 5
+    terminal:
+      commands:
+        - type: "List the 6 most important slash commands with one-line descriptions"
+          pause: 12
+
+  - id: cleanup
+    narration: |
+      Let's clean up our sample file.
+    duration: 3
+    terminal:
+      commands:
+        - type: "Delete /tmp/sample.py"
+          pause: 5
+
+  - id: exit_session
+    narration: |
+      Let's exit the session now.
+    duration: 3
+    terminal:
+      commands:
+        - type: "/exit"
+          pause: 3
+
+  - id: outro
+    narration: |
+      You now know all the slash commands.
+      Status, context, compact, plan, review, and more.
+      Use them to control and monitor your sessions.
+      In the next episode, we'll cover keyboard shortcuts for efficiency.
+    duration: 9
+    terminal:
+      show: false

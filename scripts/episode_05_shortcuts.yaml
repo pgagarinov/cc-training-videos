@@ -1,0 +1,240 @@
+# Episode 5: Keyboard Shortcuts - INTERACTIVE VERSION
+title: "Claude Code Tutorial - Part 5: Keyboard Shortcuts"
+description: "Essential keyboard shortcuts for efficient Claude Code usage"
+
+voice:
+  provider: edge-tts
+  name: en-GB-SoniaNeural
+  rate: "+0%"
+
+terminal:
+  width: 1200
+  height: 700
+  font_size: 18
+  theme: "Catppuccin Mocha"
+
+segments:
+  - id: intro
+    narration: |
+      Keyboard shortcuts make Claude Code faster and more efficient.
+      Let's learn the essential shortcuts for navigation, editing, and control.
+    duration: 7
+    terminal:
+      show: false
+
+  - id: start_session
+    narration: |
+      Let's start a Claude session to practice shortcuts.
+    duration: 4
+    terminal:
+      commands:
+        - type: "claude"
+          pause: 5
+
+  - id: essential_cancel
+    narration: |
+      Control C is the most important shortcut.
+      It cancels any running operation.
+      Use it to stop long-running tasks or interrupt Claude.
+    duration: 8
+    terminal:
+      commands:
+        - type: "What does Control C do in Claude Code?"
+          pause: 8
+
+  - id: essential_exit
+    narration: |
+      Control D exits Claude Code entirely.
+      It's the cleanest way to end your session.
+      You can also type slash exit.
+    duration: 6
+    terminal:
+      commands:
+        - type: "What does Control D do?"
+          pause: 6
+
+  - id: essential_clear
+    narration: |
+      Control L clears the screen.
+      On macOS, Command K also works.
+      Useful for a fresh view without losing context.
+    duration: 6
+    terminal:
+      commands:
+        - type: "How do I clear the screen in Claude Code?"
+          pause: 6
+
+  - id: navigation_history
+    narration: |
+      Up and down arrows navigate through prompt history.
+      Recall previous prompts quickly.
+      This works like command history in your shell.
+    duration: 7
+    terminal:
+      commands:
+        - type: "First question about arrows"
+          pause: 5
+        - type: "Second question - use up arrow to recall this later"
+          pause: 5
+        - type: "How do I navigate prompt history?"
+          pause: 6
+
+  - id: navigation_search
+    narration: |
+      Control R searches through prompt history.
+      Type part of a previous prompt to find it.
+      Very useful for recalling complex commands.
+    duration: 7
+    terminal:
+      commands:
+        - type: "What does Control R do for history search?"
+          pause: 8
+
+  - id: editing_line
+    narration: |
+      Control A moves cursor to the beginning of the line.
+      Control E moves cursor to the end.
+      These standard line navigation shortcuts work in Claude Code.
+    duration: 7
+    terminal:
+      commands:
+        - type: "Explain Control A and Control E for line navigation"
+          pause: 8
+
+  - id: editing_delete_word
+    narration: |
+      Control W deletes the word before the cursor.
+      On macOS, Option Backspace also works.
+      Faster than deleting character by character.
+    duration: 6
+    terminal:
+      commands:
+        - type: "How do I delete words quickly while typing?"
+          pause: 6
+
+  - id: editing_delete_line
+    narration: |
+      Control U deletes the entire line.
+      Quickly clear your input and start over.
+      Much faster than holding backspace.
+    duration: 5
+    terminal:
+      commands:
+        - type: "How do I clear the entire line I'm typing?"
+          pause: 6
+
+  - id: multiline_input
+    narration: |
+      Enter submits your prompt to Claude.
+      Shift Enter creates a new line without submitting.
+      Use Shift Enter for multi-line prompts and code blocks.
+    duration: 8
+    terminal:
+      commands:
+        - type: "Explain the difference between Enter and Shift Enter"
+          pause: 8
+
+  - id: permissions_shortcuts
+    narration: |
+      When Claude asks for permission, use these keys.
+      Press Y to approve the action.
+      Press N to deny it.
+      Press A to accept all similar actions this session.
+    duration: 9
+    terminal:
+      commands:
+        - type: "What are the permission shortcut keys?"
+          pause: 8
+
+  - id: tab_completion
+    narration: |
+      Tab autocompletes file paths and commands.
+      Essential for quickly referencing files.
+      Works just like in your terminal.
+    duration: 6
+    terminal:
+      commands:
+        - type: "How does tab completion work in Claude Code?"
+          pause: 6
+
+  - id: clipboard_shortcuts
+    narration: |
+      Control Shift C copies text in the terminal.
+      Control Shift V pastes text.
+      On macOS, Command C and Command V work in most terminals.
+    duration: 7
+    terminal:
+      commands:
+        - type: "What are the copy and paste shortcuts?"
+          pause: 6
+
+  - id: practical_workflow
+    narration: |
+      Let's see these shortcuts in a practical workflow.
+      We'll navigate, edit, and submit prompts efficiently.
+    duration: 6
+    terminal:
+      commands:
+        - type: "Describe a workflow using keyboard shortcuts effectively"
+          pause: 10
+
+  - id: terminal_specific
+    narration: |
+      Some shortcuts depend on your terminal emulator.
+      iTerm2, Terminal, Warp, and others may have variations.
+      The Control-based shortcuts work universally.
+    duration: 8
+    terminal:
+      commands:
+        - type: "Which shortcuts work in all terminals?"
+          pause: 8
+
+  - id: quick_reference
+    narration: |
+      Here's a quick reference of the most useful shortcuts.
+    duration: 5
+    terminal:
+      commands:
+        - type: "List the 8 most essential keyboard shortcuts for Claude Code"
+          pause: 12
+
+  - id: practice_tips
+    narration: |
+      Practice these shortcuts until they become muscle memory.
+      Start with Control C, Control D, and the arrow keys.
+      Add editing shortcuts as you get comfortable.
+    duration: 8
+    terminal:
+      commands:
+        - type: "What are the first shortcuts a beginner should learn?"
+          pause: 10
+
+  - id: common_mistakes
+    narration: |
+      Common mistakes include using Control Z which backgrounds the process.
+      Also remember Control C only cancels, it doesn't undo previous actions.
+    duration: 7
+    terminal:
+      commands:
+        - type: "What common keyboard shortcut mistakes should I avoid?"
+          pause: 10
+
+  - id: exit_session
+    narration: |
+      Let's exit the session using slash exit.
+      Remember, Control D also works.
+    duration: 4
+    terminal:
+      commands:
+        - type: "/exit"
+          pause: 3
+
+  - id: outro
+    narration: |
+      You now know the essential keyboard shortcuts.
+      Control C to cancel, Control D to exit, arrows for history.
+      Tab for autocomplete, Y, N, A for permissions.
+      In the next episode, we'll explore CLAUDE.md configuration.
+    duration: 10
+    terminal:
+      show: false

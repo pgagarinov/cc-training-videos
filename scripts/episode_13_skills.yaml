@@ -1,0 +1,263 @@
+# Episode 13: Skills - INTERACTIVE VERSION
+title: "Claude Code Tutorial - Part 13: Skills"
+description: "Enhanced file handling with skills"
+
+voice:
+  provider: edge-tts
+  name: en-GB-SoniaNeural
+  rate: "+0%"
+
+terminal:
+  width: 1200
+  height: 700
+  font_size: 18
+  theme: "Catppuccin Mocha"
+
+segments:
+  - id: intro
+    narration: |
+      Skills enhance Claude's ability to work with specific file types.
+      They provide specialized handling beyond basic file reading.
+      Let's learn about built-in skills and how to create custom ones.
+    duration: 8
+    terminal:
+      show: false
+
+  - id: create_project
+    narration: |
+      Let's create a project to work with skills.
+    duration: 4
+    terminal:
+      commands:
+        - type: "mkdir -p /tmp/skillproject/.claude/skills"
+          pause: 2
+        - type: "ls -la /tmp/skillproject/.claude/"
+          pause: 3
+
+  - id: start_session
+    narration: |
+      Let's start Claude in this project.
+    duration: 4
+    terminal:
+      commands:
+        - type: "claude --cwd /tmp/skillproject"
+          pause: 5
+
+  - id: what_are_skills
+    narration: |
+      Skills are pre-packaged capabilities for specific file types.
+      Without a skill, Claude might struggle with complex formats.
+      With a skill, Claude gets instructions on the best approach.
+    duration: 7
+    terminal:
+      commands:
+        - type: "What are skills in Claude Code?"
+          pause: 10
+
+  - id: skill_purpose
+    narration: |
+      Skills tell Claude how to handle files that need special processing.
+      Large PDFs shouldn't be read entirely into context.
+      Complex spreadsheets need structured extraction.
+    duration: 8
+    terminal:
+      commands:
+        - type: "Why would I need a skill instead of just reading a file directly?"
+          pause: 10
+
+  - id: built_in_skills
+    narration: |
+      Claude Code comes with built-in skills for common formats.
+      These include PDF, XLSX, and DOCX handling.
+    duration: 5
+    terminal:
+      commands:
+        - type: "What built-in skills does Claude Code have?"
+          pause: 10
+
+  - id: pdf_skill_explain
+    narration: |
+      The PDF skill handles portable document format files.
+      It provides strategies for extracting text, tables, and images.
+    duration: 6
+    terminal:
+      commands:
+        - type: "How does the PDF skill help with processing PDF files?"
+          pause: 10
+
+  - id: xlsx_skill_explain
+    narration: |
+      The XLSX skill handles Excel spreadsheets.
+      It knows how to read multiple sheets and parse formulas.
+    duration: 6
+    terminal:
+      commands:
+        - type: "How does the XLSX skill process Excel files?"
+          pause: 10
+
+  - id: skill_activation
+    narration: |
+      Skills activate automatically based on file type.
+      When you ask about a PDF, the PDF skill kicks in.
+    duration: 5
+    terminal:
+      commands:
+        - type: "How do skills activate? Do I need to call them explicitly?"
+          pause: 10
+
+  - id: create_pdf_skill
+    narration: |
+      Let's create a custom PDF skill.
+      It tells Claude how to handle large PDFs in our project.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Create a file .claude/skills/pdf.md with instructions for handling large PDFs over 50 pages - don't read entire PDF, use pymupdf for extraction, use pdfplumber for tables"
+          pause: 15
+
+  - id: view_pdf_skill
+    narration: |
+      Let's see what was created.
+    duration: 3
+    terminal:
+      commands:
+        - type: "Show me .claude/skills/pdf.md"
+          pause: 8
+
+  - id: test_pdf_skill
+    narration: |
+      Now let's ask about handling a large PDF.
+      Claude will use our custom skill's guidance.
+    duration: 5
+    terminal:
+      commands:
+        - type: "I have a 200-page PDF report. How should I extract data from it?"
+          pause: 12
+
+  - id: create_log_skill
+    narration: |
+      Let's create another skill for log files.
+      Log files can be gigabytes. Never read them fully.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Create .claude/skills/logs.md with instructions: never read full logs, use grep for patterns, use head/tail for overview, write scripts for complex analysis"
+          pause: 12
+
+  - id: test_log_skill
+    narration: |
+      Test the log skill by asking about log analysis.
+    duration: 4
+    terminal:
+      commands:
+        - type: "I have a 500MB log file. How do I find all ERROR entries?"
+          pause: 10
+
+  - id: create_csv_skill
+    narration: |
+      Let's create a skill for large CSV files.
+      Similar principle: don't load everything into context.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Create .claude/skills/csv.md with instructions for handling large CSVs using pandas or polars instead of reading into context"
+          pause: 10
+
+  - id: test_csv_skill
+    narration: |
+      Test the CSV skill.
+    duration: 4
+    terminal:
+      commands:
+        - type: "I have a CSV with 1 million rows. How do I find the top 10 customers by revenue?"
+          pause: 10
+
+  - id: list_all_skills
+    narration: |
+      Let's see all our custom skills.
+    duration: 4
+    terminal:
+      commands:
+        - type: "List all files in .claude/skills/"
+          pause: 6
+
+  - id: skill_patterns
+    narration: |
+      Good skills follow patterns.
+      They explain when to use different approaches.
+      They provide code templates Claude can use.
+    duration: 6
+    terminal:
+      commands:
+        - type: "What makes a good custom skill definition?"
+          pause: 10
+
+  - id: skill_vs_claudemd
+    narration: |
+      Skills differ from CLAUDE.md.
+      CLAUDE.md has general project info.
+      Skills have specific file-handling instructions.
+    duration: 6
+    terminal:
+      commands:
+        - type: "What is the difference between skills and CLAUDE.md?"
+          pause: 10
+
+  - id: skill_organization
+    narration: |
+      Organize skills by file type or domain.
+      Keep them focused and specific.
+    duration: 5
+    terminal:
+      commands:
+        - type: "How should I organize skills in a large project?"
+          pause: 10
+
+  - id: skill_sharing
+    narration: |
+      Commit skills to git for team sharing.
+      Everyone benefits from consistent file handling.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Should I commit .claude/skills to version control?"
+          pause: 8
+
+  - id: skill_benefits
+    narration: |
+      Skills provide several benefits.
+      Consistent handling across your team.
+      Context-efficient processing of large files.
+    duration: 6
+    terminal:
+      commands:
+        - type: "Summarize the benefits of using skills"
+          pause: 10
+
+  - id: exit_session
+    narration: |
+      Let's exit and clean up.
+    duration: 3
+    terminal:
+      commands:
+        - type: "/exit"
+          pause: 3
+
+  - id: cleanup
+    narration: |
+      Clean up our demo project.
+    duration: 3
+    terminal:
+      commands:
+        - type: "rm -rf /tmp/skillproject"
+          pause: 2
+
+  - id: outro
+    narration: |
+      You now understand skills in Claude Code.
+      Use built-in skills for common formats.
+      Create custom skills for your project's needs.
+      In the next episode, we'll set up MCP servers.
+    duration: 8
+    terminal:
+      show: false

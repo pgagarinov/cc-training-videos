@@ -1,0 +1,355 @@
+# Episode 2: The Claude Code Interface - SIMULATED VERSION
+title: "Claude Code Tutorial - Part 2: The Interface"
+description: "Understanding the Claude Code interface through practical demonstrations"
+
+voice:
+  provider: edge-tts
+  name: en-GB-SoniaNeural
+  rate: "+0%"
+
+terminal:
+  width: 1200
+  height: 700
+  font_size: 18
+  theme: "Catppuccin Mocha"
+
+segments:
+  - id: intro
+    narration: |
+      In this episode, we'll explore the Claude Code interface.
+      We'll look at session status, context management, and how to navigate effectively.
+    duration: 7
+    terminal:
+      show: false
+
+  - id: start_session
+    narration: |
+      Let's start Claude and explore the interface.
+      Remember, we just type claude to begin.
+    duration: 5
+    terminal:
+      simulate:
+        - type: "claude"
+        - enter: true
+        - pause: 1
+        - output: |
+
+            ╭────────────────────────────────────────────────────────────────╮
+            │ Claude Code v1.0.33                                            │
+            │ Model: claude-sonnet-4-20250514                                │
+            │ /help for commands, /exit to quit                              │
+            ╰────────────────────────────────────────────────────────────────╯
+
+            >
+        - pause: 3
+
+  - id: check_status
+    narration: |
+      The slash status command shows your current session information.
+      Let's see what information Claude provides about its state.
+    duration: 6
+    terminal:
+      simulate:
+        - type: " /status"
+        - enter: true
+        - output: |
+
+            Session Status
+            ─────────────────────────────
+            Model:    claude-sonnet-4-20250514
+            Context:  1.2k / 200k tokens (0.6%)
+            Turns:    0
+            CWD:      /Users/demo/project
+
+            >
+        - pause: 4
+
+  - id: context_info
+    narration: |
+      Status shows your model, context usage, and session details.
+      Context usage is important to monitor in long sessions.
+    duration: 6
+    terminal:
+      show: false
+
+  - id: help_command
+    narration: |
+      Slash help lists all available commands.
+      These are the built-in slash commands you can use in any session.
+    duration: 5
+    terminal:
+      simulate:
+        - type: " /help"
+        - enter: true
+        - output: |
+
+            Available commands:
+              /help     - Show this help
+              /status   - Show session status
+              /model    - Change model
+              /compact  - Compact conversation
+              /clear    - Clear context
+              /config   - Show configuration
+              /tools    - List available tools
+              /exit     - Exit session
+
+            >
+        - pause: 4
+
+  - id: model_info
+    narration: |
+      Slash model shows the current model.
+      You can also switch models during a session.
+    duration: 5
+    terminal:
+      simulate:
+        - type: " /model"
+        - enter: true
+        - output: |
+
+            Current model: claude-sonnet-4-20250514
+
+            Available models:
+              opus   - Most capable, best for complex tasks
+              sonnet - Balanced performance (current)
+              haiku  - Fastest, best for simple tasks
+
+            >
+        - pause: 4
+
+  - id: config_command
+    narration: |
+      Slash config shows your current configuration.
+      This includes settings, permissions, and preferences.
+    duration: 5
+    terminal:
+      simulate:
+        - type: " /config"
+        - enter: true
+        - output: |
+
+            Configuration
+            ─────────────────────────────
+            Model:     sonnet
+            Theme:     dark
+            Verbose:   false
+
+            Permissions:
+              File Read:    ask
+              File Write:   ask
+              Bash:         ask
+
+            >
+        - pause: 4
+
+  - id: tools_command
+    narration: |
+      Slash tools lists all available tools Claude can use.
+      These include file reading, editing, bash commands, and more.
+    duration: 6
+    terminal:
+      simulate:
+        - type: " /tools"
+        - enter: true
+        - output: |
+
+            Available Tools
+            ─────────────────────────────
+            Read      - Read file contents
+            Write     - Write to files
+            Edit      - Edit existing files
+            Bash      - Run shell commands
+            Glob      - Find files by pattern
+            Grep      - Search file contents
+            WebFetch  - Fetch web content
+            Task      - Launch sub-agents
+
+            >
+        - pause: 4
+
+  - id: working_directory
+    narration: |
+      Claude always operates in a working directory.
+      This is the base for all file operations.
+      Let's ask Claude about the current directory.
+    duration: 7
+    terminal:
+      simulate:
+        - type: " What is my current working directory?"
+        - enter: true
+        - pause: 1
+        - output: |
+
+            Your current working directory is /Users/demo/project
+
+            This is where file operations will be relative to by default.
+
+            >
+        - pause: 4
+
+  - id: list_files
+    narration: |
+      Claude can explore the file system.
+      Let's ask Claude to list files and understand the project structure.
+    duration: 6
+    terminal:
+      simulate:
+        - type: " List the files in the current directory"
+        - enter: true
+        - pause: 1
+        - output: |
+
+            Here are the files in the current directory:
+
+            README.md
+            package.json
+            src/
+              index.js
+              utils.js
+            tests/
+              test.js
+
+            >
+        - pause: 4
+
+  - id: create_test_file
+    narration: |
+      Let's create a test file to work with.
+      Ask Claude to create it for us.
+    duration: 5
+    terminal:
+      simulate:
+        - type: " Create a file called test_file.txt with 3 lines of sample text"
+        - enter: true
+        - pause: 1
+        - output: |
+
+            I'll create test_file.txt with sample content.
+
+            Created test_file.txt:
+
+            Line 1: This is sample text
+            Line 2: More sample content
+            Line 3: Final line of the file
+
+            >
+        - pause: 4
+
+  - id: read_file
+    narration: |
+      Now let's ask Claude to read the file.
+      It will show us the contents.
+    duration: 5
+    terminal:
+      simulate:
+        - type: " Read test_file.txt and tell me how many lines it has"
+        - enter: true
+        - output: |
+
+            The file test_file.txt has 3 lines:
+
+            1. Line 1: This is sample text
+            2. Line 2: More sample content
+            3. Line 3: Final line of the file
+
+            >
+        - pause: 4
+
+  - id: compact_session
+    narration: |
+      Slash compact summarizes the conversation to save context.
+      Use this when your session gets long.
+    duration: 6
+    terminal:
+      simulate:
+        - type: " /compact"
+        - enter: true
+        - output: |
+
+            Conversation compacted. Context reduced from 4.2k to 1.5k tokens.
+
+            >
+        - pause: 4
+
+  - id: check_status_after
+    narration: |
+      Let's check status again to see the effect of compacting.
+    duration: 4
+    terminal:
+      simulate:
+        - type: " /status"
+        - enter: true
+        - output: |
+
+            Session Status
+            ─────────────────────────────
+            Model:    claude-sonnet-4-20250514
+            Context:  1.5k / 200k tokens (0.7%)
+            Turns:    8 (compacted)
+
+            >
+        - pause: 3
+
+  - id: clear_session
+    narration: |
+      Slash clear clears the conversation history.
+      Use this to start fresh within the same session.
+    duration: 5
+    terminal:
+      simulate:
+        - type: " /clear"
+        - enter: true
+        - output: |
+
+            Context cleared.
+
+            >
+        - pause: 2
+        - type: " What file did we just create?"
+        - enter: true
+        - output: |
+
+            I don't have any previous context. This appears to be the
+            start of our conversation. What would you like to discuss?
+
+            >
+        - pause: 3
+
+  - id: cleanup
+    narration: |
+      Let's clean up our test file before ending.
+    duration: 4
+    terminal:
+      simulate:
+        - type: " Delete test_file.txt"
+        - enter: true
+        - output: |
+
+            Deleted test_file.txt
+
+            >
+        - pause: 2
+
+  - id: exit_session
+    narration: |
+      Let's exit the session with slash exit.
+    duration: 4
+    terminal:
+      simulate:
+        - type: " /exit"
+        - enter: true
+        - output: |
+
+            Session saved. Goodbye!
+
+            $
+        - pause: 2
+
+  - id: outro
+    narration: |
+      You now understand the Claude Code interface.
+      You've seen status commands, file operations, and session management.
+      In the next episode, we'll dive deeper into CLI commands and flags.
+    duration: 8
+    terminal:
+      show: false

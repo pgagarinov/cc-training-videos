@@ -1,0 +1,256 @@
+# Episode 12: Custom Slash Commands - INTERACTIVE VERSION
+title: "Claude Code Tutorial - Part 12: Custom Commands"
+description: "Creating project-specific slash commands"
+
+voice:
+  provider: edge-tts
+  name: en-GB-SoniaNeural
+  rate: "+0%"
+
+terminal:
+  width: 1200
+  height: 700
+  font_size: 18
+  theme: "Catppuccin Mocha"
+
+segments:
+  - id: intro
+    narration: |
+      Custom slash commands automate repetitive workflows.
+      Create your own commands for code review, testing, and more.
+      Let's learn how to build them.
+    duration: 8
+    terminal:
+      show: false
+
+  - id: create_structure
+    narration: |
+      Commands live in .claude/commands directory.
+      Each markdown file is a separate command.
+      Let's create a project structure.
+    duration: 6
+    terminal:
+      commands:
+        - type: "mkdir -p /tmp/myproject/.claude/commands"
+          pause: 2
+        - type: "ls -la /tmp/myproject/.claude/"
+          pause: 3
+
+  - id: start_session
+    narration: |
+      Let's start Claude in this project.
+    duration: 4
+    terminal:
+      commands:
+        - type: "claude --cwd /tmp/myproject"
+          pause: 5
+
+  - id: what_are_commands
+    narration: |
+      Custom commands are markdown files in your project.
+      They appear alongside built-in slash commands.
+      Invoke them with slash project colon command name.
+    duration: 7
+    terminal:
+      commands:
+        - type: "What are custom slash commands in Claude Code?"
+          pause: 10
+
+  - id: simple_command
+    narration: |
+      Let's create a simple review command.
+      It tells Claude how to review code.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Create a file .claude/commands/review.md that instructs you to review staged changes for code quality, bugs, and security"
+          pause: 12
+
+  - id: view_command
+    narration: |
+      Let's see what was created.
+    duration: 3
+    terminal:
+      commands:
+        - type: "Show me .claude/commands/review.md"
+          pause: 6
+
+  - id: arguments_feature
+    narration: |
+      Commands can accept arguments.
+      Use dollar ARGUMENTS in your command file.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Create .claude/commands/explain.md that explains whatever $ARGUMENTS contains with examples"
+          pause: 10
+
+  - id: view_explain
+    narration: |
+      Let's see the explain command.
+    duration: 3
+    terminal:
+      commands:
+        - type: "Show me .claude/commands/explain.md"
+          pause: 6
+
+  - id: create_test_command
+    narration: |
+      Let's create a test command for running tests.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Create .claude/commands/test.md with steps to run pytest, report failures, and suggest fixes"
+          pause: 10
+
+  - id: create_debug_command
+    narration: |
+      A debug command helps troubleshoot issues.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Create .claude/commands/debug.md that takes $ARGUMENTS as the issue, identifies files, traces code, and proposes fixes"
+          pause: 10
+
+  - id: create_pr_command
+    narration: |
+      A PR command helps create pull requests.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Create .claude/commands/pr.md with steps to summarize commits, generate title and description, and create PR with gh"
+          pause: 10
+
+  - id: list_commands
+    narration: |
+      See all your custom commands.
+    duration: 4
+    terminal:
+      commands:
+        - type: "List all files in .claude/commands/"
+          pause: 6
+
+  - id: check_help
+    narration: |
+      Custom commands appear in slash help.
+    duration: 4
+    terminal:
+      commands:
+        - type: "/help"
+          pause: 8
+
+  - id: best_practices_specific
+    narration: |
+      Make commands specific and actionable.
+      Include step-by-step instructions.
+    duration: 5
+    terminal:
+      commands:
+        - type: "What makes a good custom command?"
+          pause: 8
+
+  - id: best_practices_reuse
+    narration: |
+      Create commands for repetitive tasks.
+      Code review, testing, deployment checks.
+    duration: 5
+    terminal:
+      commands:
+        - type: "What tasks should I create custom commands for?"
+          pause: 8
+
+  - id: team_sharing
+    narration: |
+      Commit commands to git for team sharing.
+      Everyone gets the same workflows.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Should I commit custom commands to git?"
+          pause: 6
+
+  - id: global_commands
+    narration: |
+      You can also create global commands.
+      They go in your home .claude directory.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Where do global custom commands go?"
+          pause: 6
+
+  - id: refactor_command
+    narration: |
+      Let's create a refactor command.
+      It guides Claude through safe refactoring steps.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Create .claude/commands/refactor.md that takes $ARGUMENTS, creates a plan, makes incremental changes, and runs tests"
+          pause: 10
+
+  - id: doc_command
+    narration: |
+      A documentation command generates docs consistently.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Create .claude/commands/doc.md that documents $ARGUMENTS with purpose, parameters, return values, and examples"
+          pause: 10
+
+  - id: command_naming
+    narration: |
+      Name commands clearly.
+      Use verbs: review, test, doc, fix, deploy.
+      Keep names short and memorable.
+    duration: 6
+    terminal:
+      commands:
+        - type: "What are good naming conventions for custom commands?"
+          pause: 8
+
+  - id: command_patterns
+    narration: |
+      Include patterns and templates in commands.
+      Claude follows the format you specify.
+    duration: 5
+    terminal:
+      commands:
+        - type: "How can I include code patterns in custom commands?"
+          pause: 8
+
+  - id: exit_session
+    narration: |
+      Let's exit and clean up.
+    duration: 3
+    terminal:
+      commands:
+        - type: "/exit"
+          pause: 3
+
+  - id: cleanup
+    narration: |
+      Clean up our demo project.
+    duration: 3
+    terminal:
+      commands:
+        - type: "rm -rf /tmp/myproject"
+          pause: 2
+
+  - id: summary
+    narration: |
+      Custom commands save time and ensure consistency.
+      Review, test, debug, PR, and feature commands are common choices.
+    duration: 6
+    terminal:
+      show: false
+
+  - id: outro
+    narration: |
+      You now know how to create custom commands.
+      Start with review and test commands.
+      Add more as you identify repetitive workflows.
+      In the next episode, we'll explore skills for file handling.
+    duration: 9
+    terminal:
+      show: false

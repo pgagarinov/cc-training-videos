@@ -1,0 +1,265 @@
+# Episode 8: Context Management - INTERACTIVE VERSION
+title: "Claude Code Tutorial - Part 8: Context Management"
+description: "Managing context window efficiently"
+
+voice:
+  provider: edge-tts
+  name: en-GB-SoniaNeural
+  rate: "+0%"
+
+terminal:
+  width: 1200
+  height: 700
+  font_size: 18
+  theme: "Catppuccin Mocha"
+
+segments:
+  - id: intro
+    narration: |
+      Claude has a limited context window.
+      Managing it well improves performance and reduces costs.
+      Let's learn context management strategies.
+    duration: 8
+    terminal:
+      show: false
+
+  - id: start_session
+    narration: |
+      Let's start Claude and explore context management.
+    duration: 4
+    terminal:
+      commands:
+        - type: "claude"
+          pause: 5
+
+  - id: what_is_context
+    narration: |
+      Context is everything Claude sees.
+      System prompts, tools, messages, file contents, and outputs.
+      Each item uses tokens from your window.
+    duration: 8
+    terminal:
+      commands:
+        - type: "What counts as context in Claude Code?"
+          pause: 10
+
+  - id: check_context
+    narration: |
+      The slash context command shows your usage.
+      Let's see how context is distributed.
+    duration: 5
+    terminal:
+      commands:
+        - type: "/context"
+          pause: 8
+
+  - id: check_status
+    narration: |
+      Status also shows context usage percentage.
+    duration: 4
+    terminal:
+      commands:
+        - type: "/status"
+          pause: 6
+
+  - id: context_categories
+    narration: |
+      Context has several categories.
+      System prompt is about 1-2 percent.
+      Tools use 7-8 percent.
+      Messages and files use the most.
+    duration: 8
+    terminal:
+      commands:
+        - type: "Explain the context categories: system prompt, tools, messages, and free space"
+          pause: 10
+
+  - id: window_size
+    narration: |
+      Different models have different window sizes.
+      Opus and Sonnet have 200,000 tokens.
+      Haiku is smaller but faster.
+    duration: 6
+    terminal:
+      commands:
+        - type: "What are the context window sizes for different Claude models?"
+          pause: 8
+
+  - id: build_context
+    narration: |
+      Let's build up some context to see how it grows.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Tell me about Python in 3 sentences"
+          pause: 8
+        - type: "Now tell me about JavaScript in 3 sentences"
+          pause: 8
+        - type: "Now compare them"
+          pause: 8
+
+  - id: check_context_after
+    narration: |
+      Let's check our context usage now.
+    duration: 4
+    terminal:
+      commands:
+        - type: "/context"
+          pause: 6
+
+  - id: compact_command
+    narration: |
+      The slash compact command summarizes your conversation.
+      Use it when context usage gets high.
+    duration: 6
+    terminal:
+      commands:
+        - type: "/compact"
+          pause: 6
+
+  - id: verify_compact
+    narration: |
+      Let's check context after compacting.
+      It should be reduced.
+    duration: 4
+    terminal:
+      commands:
+        - type: "/context"
+          pause: 6
+
+  - id: verify_memory
+    narration: |
+      Compact preserves key information.
+      Let's verify Claude remembers what we discussed.
+    duration: 5
+    terminal:
+      commands:
+        - type: "What programming languages were we comparing?"
+          pause: 8
+
+  - id: compact_when
+    narration: |
+      Compact when you're above 50 percent usage.
+      This preserves key information while freeing tokens.
+    duration: 6
+    terminal:
+      commands:
+        - type: "At what context percentage should I run /compact?"
+          pause: 8
+
+  - id: be_specific
+    narration: |
+      Specific queries use less context than vague ones.
+      Tell Claude exactly what file or function you need.
+    duration: 6
+    terminal:
+      commands:
+        - type: "Is it more efficient to ask about a specific function or the whole codebase?"
+          pause: 8
+
+  - id: targeted_reading
+    narration: |
+      Read specific sections, not entire files.
+      Large files consume significant context.
+    duration: 5
+    terminal:
+      commands:
+        - type: "How can I read just part of a large file instead of the whole thing?"
+          pause: 8
+
+  - id: use_subagents
+    narration: |
+      Subagents use their own context.
+      Let them explore while your context stays small.
+    duration: 6
+    terminal:
+      commands:
+        - type: "How do subagents help with context management?"
+          pause: 10
+
+  - id: structured_queries
+    narration: |
+      Combine multiple questions into one.
+      This is more efficient than back-and-forth.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Is it more efficient to ask multiple related questions at once or one at a time?"
+          pause: 8
+
+  - id: clear_command
+    narration: |
+      The slash clear command clears history completely.
+      Use it to start fresh within the same session.
+    duration: 5
+    terminal:
+      commands:
+        - type: "/clear"
+          pause: 5
+
+  - id: after_clear
+    narration: |
+      After clear, Claude has no memory of previous conversation.
+    duration: 4
+    terminal:
+      commands:
+        - type: "What were we discussing before?"
+          pause: 6
+
+  - id: autocompact
+    narration: |
+      Claude automatically compacts when context fills.
+      But proactive compacting gives you more control.
+    duration: 6
+    terminal:
+      commands:
+        - type: "What is autocompact and when does it trigger?"
+          pause: 8
+
+  - id: fresh_sessions
+    narration: |
+      Start fresh sessions for new tasks.
+      Don't carry old context into new work.
+    duration: 5
+    terminal:
+      commands:
+        - type: "When should I start a fresh session vs continue an existing one?"
+          pause: 8
+
+  - id: practical_workflow
+    narration: |
+      Here's a practical context management workflow.
+      Check status, compact when needed, start fresh for new tasks.
+    duration: 7
+    terminal:
+      commands:
+        - type: "Describe a context management workflow for a long coding session"
+          pause: 10
+
+  - id: cheatsheet
+    narration: |
+      Context management cheatsheet.
+      Fresh sessions, targeted reading, subagents for exploration, compact when needed.
+    duration: 7
+    terminal:
+      commands:
+        - type: "Give me a 5-point context management cheatsheet"
+          pause: 10
+
+  - id: exit_session
+    narration: |
+      Let's exit the session.
+    duration: 3
+    terminal:
+      commands:
+        - type: "/exit"
+          pause: 3
+
+  - id: outro
+    narration: |
+      You now know how to manage context effectively.
+      Fresh sessions, compact mode, subagents, and targeted reading.
+      In the next episode, we'll cover working with large files.
+    duration: 8
+    terminal:
+      show: false

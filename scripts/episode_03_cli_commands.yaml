@@ -1,0 +1,347 @@
+# Episode 3: CLI Commands and Flags - SIMULATED VERSION
+title: "Claude Code Tutorial - Part 3: CLI Commands"
+description: "Mastering command-line options and flags"
+
+voice:
+  provider: edge-tts
+  name: en-GB-SoniaNeural
+  rate: "+0%"
+
+terminal:
+  width: 1200
+  height: 700
+  font_size: 18
+  theme: "Catppuccin Mocha"
+
+segments:
+  - id: intro
+    narration: |
+      Claude Code has powerful command-line options.
+      In this episode, we'll explore the CLI flags and how to use them.
+      These are useful for scripting and automation.
+    duration: 8
+    terminal:
+      show: false
+
+  - id: help_overview
+    narration: |
+      Start with the help flag to see all options.
+      This is your reference for CLI usage.
+    duration: 5
+    terminal:
+      simulate:
+        - type: "claude --help"
+        - enter: true
+        - output: |
+            claude - Anthropic CLI for Claude
+
+            Usage: claude [options] [prompt]
+
+            Options:
+              -c, --continue      Continue previous conversation
+              -p, --print         Print mode (non-interactive)
+              --model <model>     Select model (opus, sonnet, haiku)
+              --cwd <dir>         Set working directory
+              --add-file <file>   Add file to context
+              --compact           Start in compact mode
+              --stream            Stream output in print mode
+              -h, --help          Show help
+              -v, --version       Show version
+
+            $
+        - pause: 3
+
+  - id: version_flag
+    narration: |
+      Check your installed version with the version flag.
+      Useful for troubleshooting.
+    duration: 4
+    terminal:
+      simulate:
+        - type: "claude --version"
+        - enter: true
+        - output: |
+            1.0.33 (Claude Code)
+
+            $
+        - pause: 2
+
+  - id: model_flag_intro
+    narration: |
+      You can specify which model to use with the model flag.
+      Opus, Sonnet, and Haiku have different strengths.
+      Let's start a session with a specific model.
+    duration: 7
+    terminal:
+      simulate:
+        - type: "claude --model haiku"
+        - enter: true
+        - output: |
+
+            ╭────────────────────────────────────────────────────────────────╮
+            │ Claude Code v1.0.33                                            │
+            │ Model: claude-haiku-3-20240307                                 │
+            │ /help for commands, /exit to quit                              │
+            ╰────────────────────────────────────────────────────────────────╯
+
+            >
+        - pause: 3
+
+  - id: model_check
+    narration: |
+      Now we're in a session using Haiku.
+      Let's verify with the status command.
+    duration: 5
+    terminal:
+      simulate:
+        - type: " /status"
+        - enter: true
+        - output: |
+
+            Session Status
+            ─────────────────────────────
+            Model:    claude-haiku-3-20240307
+            Context:  0.8k / 200k tokens (0.4%)
+            Turns:    0
+
+            >
+        - pause: 3
+
+  - id: model_test
+    narration: |
+      Haiku is fast for simple queries.
+      Let's try a quick question.
+    duration: 5
+    terminal:
+      simulate:
+        - type: " What is 100 factorial divided by 99 factorial?"
+        - enter: true
+        - output: |
+
+            100! / 99! = 100
+
+            >
+        - pause: 2
+        - type: " /exit"
+        - enter: true
+        - output: |
+
+            Session saved. Goodbye!
+
+            $
+        - pause: 2
+
+  - id: continue_flag
+    narration: |
+      The continue flag resumes your previous session.
+      Claude remembers the conversation context.
+    duration: 6
+    terminal:
+      simulate:
+        - type: "claude"
+        - enter: true
+        - output: |
+
+            ╭────────────────────────────────────────────────────────────────╮
+            │ Claude Code v1.0.33                                            │
+            │ Model: claude-sonnet-4-20250514                                │
+            ╰────────────────────────────────────────────────────────────────╯
+
+            >
+        - pause: 1
+        - type: " Remember: my favorite color is blue"
+        - enter: true
+        - output: |
+
+            Got it! I'll remember that your favorite color is blue.
+
+            >
+        - pause: 2
+        - type: " /exit"
+        - enter: true
+        - output: |
+
+            Session saved. Goodbye!
+
+            $
+        - pause: 2
+
+  - id: continue_demo
+    narration: |
+      Now use dash c to continue the session.
+      Claude should remember what we told it.
+    duration: 5
+    terminal:
+      simulate:
+        - type: "claude -c"
+        - enter: true
+        - output: |
+
+            ╭────────────────────────────────────────────────────────────────╮
+            │ Claude Code v1.0.33 - Resuming session                         │
+            ╰────────────────────────────────────────────────────────────────╯
+
+            >
+        - pause: 1
+        - type: " What is my favorite color?"
+        - enter: true
+        - output: |
+
+            Your favorite color is blue!
+
+            >
+        - pause: 2
+        - type: " /exit"
+        - enter: true
+        - output: |
+
+            Session saved. Goodbye!
+
+            $
+        - pause: 2
+
+  - id: cwd_flag
+    narration: |
+      The cwd flag sets the working directory.
+      Claude operates from that location.
+    duration: 5
+    terminal:
+      simulate:
+        - type: "claude --cwd /tmp/demo-project"
+        - enter: true
+        - output: |
+
+            ╭────────────────────────────────────────────────────────────────╮
+            │ Claude Code v1.0.33                                            │
+            │ Working directory: /tmp/demo-project                           │
+            ╰────────────────────────────────────────────────────────────────╯
+
+            >
+        - pause: 2
+
+  - id: cwd_verify
+    narration: |
+      Let's verify we're in the right directory.
+    duration: 4
+    terminal:
+      simulate:
+        - type: " What directory are we working in?"
+        - enter: true
+        - output: |
+
+            We're working in /tmp/demo-project
+
+            >
+        - pause: 2
+        - type: " /exit"
+        - enter: true
+        - output: |
+
+            $
+        - pause: 2
+
+  - id: add_file_flag
+    narration: |
+      The add-file flag preloads specific files into context.
+      Claude will have access to these files immediately.
+    duration: 6
+    terminal:
+      simulate:
+        - type: "claude --add-file hello.py"
+        - enter: true
+        - output: |
+
+            ╭────────────────────────────────────────────────────────────────╮
+            │ Claude Code v1.0.33                                            │
+            │ Added: hello.py                                                │
+            ╰────────────────────────────────────────────────────────────────╯
+
+            >
+        - pause: 2
+
+  - id: add_file_use
+    narration: |
+      Now Claude already has the file loaded.
+      We can ask about it directly.
+    duration: 5
+    terminal:
+      simulate:
+        - type: " What does the Python file I gave you do?"
+        - enter: true
+        - output: |
+
+            The hello.py file prints "Hello, World!" to the console.
+            It's a simple Python script that demonstrates basic output.
+
+            >
+        - pause: 2
+        - type: " /exit"
+        - enter: true
+        - output: |
+
+            $
+        - pause: 2
+
+  - id: print_mode
+    narration: |
+      Print mode with dash p is useful for scripting.
+      It runs a query and exits with the response.
+    duration: 6
+    terminal:
+      simulate:
+        - type: "claude -p 'What is 2 + 2?'"
+        - enter: true
+        - output: |
+            4
+
+            $
+        - pause: 3
+
+  - id: piping
+    narration: |
+      You can pipe content into Claude.
+      This is great for processing command output.
+    duration: 6
+    terminal:
+      simulate:
+        - type: "echo 'Hello' | claude -p 'Translate to Spanish'"
+        - enter: true
+        - output: |
+            Hola
+
+            $
+        - pause: 3
+
+  - id: output_formats
+    narration: |
+      Control output format with the output-format flag.
+      JSON format is useful for scripting.
+    duration: 6
+    terminal:
+      simulate:
+        - type: "claude -p 'List 3 colors' --output-format json"
+        - enter: true
+        - output: |
+            {"colors": ["red", "green", "blue"]}
+
+            $
+        - pause: 3
+
+  - id: cheatsheet
+    narration: |
+      Quick reference of the most useful flags.
+      Dash c to continue, cwd for directory, add-file for preloading.
+      Model to choose the AI, compact for efficiency.
+    duration: 8
+    terminal:
+      show: false
+
+  - id: outro
+    narration: |
+      You now know the CLI commands and flags.
+      Use them for automation and scripting.
+      For daily work, prefer interactive sessions.
+      In the next episode, we'll explore the in-session slash commands.
+    duration: 9
+    terminal:
+      show: false

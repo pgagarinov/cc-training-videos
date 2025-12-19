@@ -1,0 +1,225 @@
+# Episode 15: MCP vs Python Libraries - INTERACTIVE VERSION
+title: "Claude Code Tutorial - Part 15: MCP vs Python"
+description: "When to use MCP servers vs Python scripts"
+
+voice:
+  provider: edge-tts
+  name: en-GB-SoniaNeural
+  rate: "+0%"
+
+terminal:
+  width: 1200
+  height: 700
+  font_size: 18
+  theme: "Catppuccin Mocha"
+
+segments:
+  - id: intro
+    narration: |
+      If Claude can write and execute Python scripts, why use MCP servers?
+      Can't we just ask Claude to write a Playwright script instead of using the Playwright MCP?
+      In this episode, we'll compare both approaches.
+    duration: 9
+    terminal:
+      show: false
+
+  - id: start_session
+    narration: |
+      Let's start Claude to explore this question.
+    duration: 4
+    terminal:
+      commands:
+        - type: "claude"
+          pause: 5
+
+  - id: question_setup
+    narration: |
+      Let's ask Claude directly about this choice.
+    duration: 4
+    terminal:
+      commands:
+        - type: "When should I use an MCP server vs just writing a Python script?"
+          pause: 12
+
+  - id: short_answer
+    narration: |
+      The short answer: both work, but they excel in different situations.
+      MCP servers provide real-time interactive tools.
+      Python libraries enable scriptable automation.
+    duration: 7
+    terminal:
+      commands:
+        - type: "Give me a one-sentence summary: MCP vs Python scripts"
+          pause: 10
+
+  - id: mcp_advantage_state
+    narration: |
+      The biggest MCP advantage is persistent state.
+      With Playwright MCP, the browser stays open between commands.
+    duration: 6
+    terminal:
+      commands:
+        - type: "How does MCP handle state differently than Python scripts?"
+          pause: 10
+
+  - id: python_advantage_reproducible
+    narration: |
+      The biggest Python advantage is reproducibility.
+      Scripts are files you can save, version, and rerun.
+    duration: 6
+    terminal:
+      commands:
+        - type: "What is the main advantage of Python scripts over MCP?"
+          pause: 10
+
+  - id: comparison_factors
+    narration: |
+      Let's compare them side by side on several factors.
+    duration: 4
+    terminal:
+      commands:
+        - type: "Compare MCP vs Python on: setup, usage, reproducibility, CI integration"
+          pause: 12
+
+  - id: when_use_mcp
+    narration: |
+      When should you use MCP?
+      Interactive exploration, real-time debugging, conversational refinement.
+    duration: 7
+    terminal:
+      commands:
+        - type: "List 5 scenarios where MCP is better than Python scripts"
+          pause: 12
+
+  - id: mcp_exploration_example
+    narration: |
+      Here's an MCP exploration example.
+      Open a page, look around, click things, see what happens.
+    duration: 6
+    terminal:
+      commands:
+        - type: "Show me how I would explore a website interactively with Playwright MCP"
+          pause: 12
+
+  - id: when_use_python
+    narration: |
+      When should you use Python scripts?
+      Automated tasks, CI/CD integration, version-controlled code.
+    duration: 7
+    terminal:
+      commands:
+        - type: "List 5 scenarios where Python scripts are better than MCP"
+          pause: 12
+
+  - id: python_automation_example
+    narration: |
+      Here's a Python automation example.
+      A script that logs in, exports data, and runs daily.
+    duration: 6
+    terminal:
+      commands:
+        - type: "Write a simple Playwright Python script that logs into a site and takes a screenshot"
+          pause: 14
+
+  - id: hybrid_approach
+    narration: |
+      The best workflow often combines both.
+      Explore with MCP first, then codify with Python.
+    duration: 6
+    terminal:
+      commands:
+        - type: "Describe a hybrid workflow using both MCP for exploration and Python for automation"
+          pause: 12
+
+  - id: not_about_skill
+    narration: |
+      This isn't about skill level.
+      Even experienced developers benefit from MCP.
+      Faster feedback loops, less boilerplate.
+    duration: 6
+    terminal:
+      commands:
+        - type: "Why would an experienced Python developer still use MCP?"
+          pause: 10
+
+  - id: tool_categories
+    narration: |
+      Not all MCP servers have the same advantage.
+      Browser tools benefit most from persistent state.
+    duration: 6
+    terminal:
+      commands:
+        - type: "Which types of MCP servers benefit most from persistent state?"
+          pause: 10
+
+  - id: rule_of_thumb
+    narration: |
+      Rule of thumb.
+      MCP shines for complex, stateful tools.
+      Python works well for stateless request-response tools.
+    duration: 6
+    terminal:
+      commands:
+        - type: "Give me a rule of thumb for choosing MCP vs Python"
+          pause: 10
+
+  - id: cost_consideration
+    narration: |
+      Consider API costs too.
+      MCP uses tokens for each interaction.
+      Python scripts run without Claude once written.
+    duration: 6
+    terminal:
+      commands:
+        - type: "How do API costs compare between MCP usage and Python scripts?"
+          pause: 10
+
+  - id: decision_tree
+    narration: |
+      Here's a decision tree.
+      One-off exploration? Use MCP.
+      Need to run in CI? Use Python.
+    duration: 6
+    terminal:
+      commands:
+        - type: "Give me a decision tree for choosing MCP vs Python scripts"
+          pause: 12
+
+  - id: combining_strengths
+    narration: |
+      You can combine their strengths.
+      Use MCP to prototype, use Python to productionize.
+    duration: 6
+    terminal:
+      commands:
+        - type: "How do I transition from MCP exploration to Python automation?"
+          pause: 10
+
+  - id: summary
+    narration: |
+      Let's summarize the key differences.
+    duration: 4
+    terminal:
+      commands:
+        - type: "Summarize MCP vs Python in 5 bullet points"
+          pause: 12
+
+  - id: exit_session
+    narration: |
+      Let's exit the session.
+    duration: 3
+    terminal:
+      commands:
+        - type: "/exit"
+          pause: 3
+
+  - id: outro
+    narration: |
+      Both approaches complement each other.
+      Use MCP for exploration and interactive debugging.
+      Use Python for automation and CI/CD.
+      Combine them for the best workflow.
+      In the next episode, we'll explore the Claude Agent SDK.
+    duration: 10
+    terminal:
+      show: false

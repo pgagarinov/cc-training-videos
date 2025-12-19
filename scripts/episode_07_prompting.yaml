@@ -1,0 +1,247 @@
+# Episode 7: Effective Prompting - INTERACTIVE VERSION
+title: "Claude Code Tutorial - Part 7: Effective Prompting"
+description: "Prompting techniques for better results"
+
+voice:
+  provider: edge-tts
+  name: en-GB-SoniaNeural
+  rate: "+0%"
+
+terminal:
+  width: 1200
+  height: 700
+  font_size: 18
+  theme: "Catppuccin Mocha"
+
+segments:
+  - id: intro
+    narration: |
+      How you prompt Claude matters.
+      Good prompts get better results faster.
+      Let's learn effective prompting techniques.
+    duration: 7
+    terminal:
+      show: false
+
+  - id: start_session
+    narration: |
+      Let's start a Claude session to practice prompting.
+    duration: 4
+    terminal:
+      commands:
+        - type: "claude"
+          pause: 5
+
+  - id: be_specific
+    narration: |
+      Be specific in your requests.
+      Instead of fix this, describe exactly what needs fixing.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Why is being specific in prompts important?"
+          pause: 8
+
+  - id: bad_example
+    narration: |
+      A vague prompt leads to vague results.
+      Let's see what happens with a generic request.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Fix the bug"
+          pause: 6
+
+  - id: good_example
+    narration: |
+      A specific prompt gives better results.
+      Include file names, line numbers, and error messages.
+    duration: 6
+    terminal:
+      commands:
+        - type: "If I had a TypeError on line 42 of utils.py where we call process_data with None, how would I describe that to you?"
+          pause: 10
+
+  - id: context_pattern
+    narration: |
+      Use the context-setting pattern.
+      Provide context, constraints, task, and expected output.
+    duration: 6
+    terminal:
+      commands:
+        - type: "Here's an example: Context: REST API for mobile app. Constraint: Must work offline. Task: Design sync mechanism. Output: Implementation plan. Can you show how you'd approach this?"
+          pause: 12
+
+  - id: step_by_step
+    narration: |
+      Break complex tasks into steps.
+      Ask Claude to show its approach before implementing.
+    duration: 6
+    terminal:
+      commands:
+        - type: "When I ask you to implement something complex, should I ask you to show your approach first?"
+          pause: 8
+
+  - id: constraint_pattern
+    narration: |
+      Add constraints to guide Claude's decisions.
+      Specify what you want and what to avoid.
+    duration: 6
+    terminal:
+      commands:
+        - type: "Give me an example of a prompt with clear constraints for refactoring a function"
+          pause: 10
+
+  - id: example_pattern
+    narration: |
+      Point to existing examples.
+      Claude will follow established patterns.
+    duration: 5
+    terminal:
+      commands:
+        - type: "How do I ask you to follow an existing pattern in my codebase?"
+          pause: 8
+
+  - id: negative_pattern
+    narration: |
+      Say what NOT to do explicitly.
+      This prevents unwanted changes.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Give me an example of a prompt that says what NOT to do"
+          pause: 8
+
+  - id: plan_mode
+    narration: |
+      Use plan mode for complex changes.
+      Claude creates a plan before implementing.
+    duration: 5
+    terminal:
+      commands:
+        - type: "When should I use /plan mode?"
+          pause: 8
+
+  - id: exploration_first
+    narration: |
+      Ask Claude to explore before acting.
+      This prevents premature changes.
+    duration: 6
+    terminal:
+      commands:
+        - type: "Before making changes, explore how error handling works in this project and summarize the patterns"
+          pause: 10
+
+  - id: think_deeply
+    narration: |
+      For complex problems, ask Claude to think deeply.
+      Extended thinking leads to better solutions.
+    duration: 6
+    terminal:
+      commands:
+        - type: "Think deeply about how to optimize a slow database query. What factors would you consider?"
+          pause: 10
+
+  - id: multi_phase
+    narration: |
+      Structure large tasks in phases.
+      Complete each phase before moving on.
+    duration: 7
+    terminal:
+      commands:
+        - type: "Show me how to structure a large refactoring task in phases"
+          pause: 10
+
+  - id: create_example
+    narration: |
+      Let's create a file to practice with.
+    duration: 4
+    terminal:
+      commands:
+        - type: "Create a file /tmp/example.py with a simple add function"
+          pause: 8
+
+  - id: analyze_example
+    narration: |
+      Now let's ask for improvements with constraints.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Analyze /tmp/example.py and suggest improvements. Constraints: keep it simple, add type hints, add a docstring"
+          pause: 10
+
+  - id: ask_questions
+    narration: |
+      Ask Claude to ask clarifying questions.
+      This catches ambiguities early.
+    duration: 5
+    terminal:
+      commands:
+        - type: "I want to add caching to this function. Ask me clarifying questions before proceeding."
+          pause: 8
+
+  - id: verify_understanding
+    narration: |
+      Have Claude confirm its understanding.
+      This catches misunderstandings early.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Before making any changes, summarize what you understand about the task"
+          pause: 8
+
+  - id: output_format
+    narration: |
+      Specify the output format you want.
+      Code, JSON, markdown, or plain text.
+    duration: 5
+    terminal:
+      commands:
+        - type: "List common HTTP status codes in JSON format with code, name, and description"
+          pause: 10
+
+  - id: practical_demo
+    narration: |
+      Let's combine these techniques in a real request.
+    duration: 6
+    terminal:
+      commands:
+        - type: "Write a Python email validation function. Requirements: 1) Returns bool 2) Uses only stdlib 3) Has docstring 4) Include 3 test cases"
+          pause: 12
+
+  - id: cleanup
+    narration: |
+      Let's clean up our example file.
+    duration: 3
+    terminal:
+      commands:
+        - type: "Delete /tmp/example.py"
+          pause: 5
+
+  - id: quick_tips
+    narration: |
+      Quick tips for better prompts.
+      Be specific, add constraints, reference examples, use plan mode for complex tasks.
+    duration: 7
+    terminal:
+      commands:
+        - type: "Give me 5 quick tips for better prompts"
+          pause: 10
+
+  - id: exit_session
+    narration: |
+      Let's exit the session.
+    duration: 3
+    terminal:
+      commands:
+        - type: "/exit"
+          pause: 3
+
+  - id: outro
+    narration: |
+      You now know effective prompting techniques.
+      Be specific, add constraints, use patterns, and leverage plan mode.
+      In the next episode, we'll cover context management.
+    duration: 8
+    terminal:
+      show: false

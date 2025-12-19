@@ -1,0 +1,245 @@
+# Episode 9: Working with Large Files - INTERACTIVE VERSION
+title: "Claude Code Tutorial - Part 9: Large Files"
+description: "Strategies for working with large files efficiently"
+
+voice:
+  provider: edge-tts
+  name: en-GB-SoniaNeural
+  rate: "+0%"
+
+terminal:
+  width: 1200
+  height: 700
+  font_size: 18
+  theme: "Catppuccin Mocha"
+
+segments:
+  - id: intro
+    narration: |
+      Large files consume significant context.
+      Reading them entirely is often unnecessary.
+      Let's learn strategies for handling large files.
+    duration: 8
+    terminal:
+      show: false
+
+  - id: create_large_file
+    narration: |
+      Let's create a large file for demonstration.
+      This simulates a real large codebase file.
+    duration: 5
+    terminal:
+      commands:
+        - type: "python3 -c \"for i in range(500): print(f'def function_{i}(): pass  # Line {i+1}')\" > /tmp/large_file.py"
+          pause: 3
+        - type: "wc -l /tmp/large_file.py"
+          pause: 3
+
+  - id: start_session
+    narration: |
+      Let's start Claude and explore strategies for large files.
+    duration: 4
+    terminal:
+      commands:
+        - type: "claude"
+          pause: 5
+
+  - id: problem
+    narration: |
+      Files over 500 lines can use a lot of tokens.
+      Monoliths, logs, and large configs are common culprits.
+    duration: 6
+    terminal:
+      commands:
+        - type: "Why are large files problematic for context?"
+          pause: 8
+
+  - id: strategy_targeted
+    narration: |
+      Strategy one: targeted reading.
+      Read specific sections instead of the whole file.
+    duration: 6
+    terminal:
+      commands:
+        - type: "Show me only lines 1-20 of /tmp/large_file.py"
+          pause: 8
+
+  - id: targeted_function
+    narration: |
+      Ask for specific functions by name.
+      Claude finds and shows just what you need.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Find and show the function_42 function in /tmp/large_file.py"
+          pause: 8
+
+  - id: strategy_overview
+    narration: |
+      Strategy two: structural overview.
+      Get an outline without reading full content.
+    duration: 6
+    terminal:
+      commands:
+        - type: "Give me an outline of /tmp/large_file.py: list the first 10 functions with line numbers"
+          pause: 10
+
+  - id: strategy_search
+    narration: |
+      Strategy three: search before reading.
+      Find what you need, then read only that part.
+    duration: 6
+    terminal:
+      commands:
+        - type: "Search for function_100 in /tmp/large_file.py and show 5 lines of context"
+          pause: 8
+
+  - id: create_large_log
+    narration: |
+      Large log files are another challenge.
+      Never read entire logs into context.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Create a log file at /tmp/large.log with 1000 INFO lines and one ERROR line"
+          pause: 10
+
+  - id: log_search
+    narration: |
+      Search for patterns in logs.
+      Find what you need without reading everything.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Find all ERROR lines in /tmp/large.log"
+          pause: 8
+
+  - id: log_analysis
+    narration: |
+      Ask Claude to analyze logs intelligently.
+      It will use efficient search strategies.
+    duration: 6
+    terminal:
+      commands:
+        - type: "Analyze /tmp/large.log and summarize any errors without reading the full file"
+          pause: 10
+
+  - id: strategy_script
+    narration: |
+      Strategy four: write a script to analyze.
+      Keep large files out of context entirely.
+    duration: 6
+    terminal:
+      commands:
+        - type: "Write a Python script to count ERROR vs INFO lines in /tmp/large.log"
+          pause: 12
+
+  - id: run_script
+    narration: |
+      Run the script Claude created.
+      The file never enters context, just the results.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Run that script and show me the results"
+          pause: 8
+
+  - id: strategy_subagent
+    narration: |
+      Strategy five: use subagents for analysis.
+      They use separate context for exploration.
+    duration: 6
+    terminal:
+      commands:
+        - type: "How do subagents help with large file analysis?"
+          pause: 10
+
+  - id: strategy_chunked
+    narration: |
+      Strategy six: chunked refactoring.
+      Break large changes into smaller pieces.
+    duration: 6
+    terminal:
+      commands:
+        - type: "Explain chunked refactoring for large files"
+          pause: 10
+
+  - id: pdf_handling
+    narration: |
+      PDFs and documents need special handling.
+      Write scripts to extract what you need.
+    duration: 6
+    terminal:
+      commands:
+        - type: "How should I handle large PDF files?"
+          pause: 10
+
+  - id: spreadsheet_handling
+    narration: |
+      Large spreadsheets also benefit from scripts.
+      Extract specific sheets or columns.
+    duration: 5
+    terminal:
+      commands:
+        - type: "How do I work with large Excel files efficiently?"
+          pause: 8
+
+  - id: file_size_guidelines
+    narration: |
+      General guidelines for file sizes.
+      Under 200 lines, read freely.
+      200 to 500 lines, consider if you need it all.
+      Over 500 lines, always use targeted strategies.
+    duration: 9
+    terminal:
+      commands:
+        - type: "What are good guidelines for file size and context usage?"
+          pause: 10
+
+  - id: when_to_read_full
+    narration: |
+      Sometimes you do need to read a full file.
+      If it's under 500 lines and critical to the task, read it.
+      Use your judgment on what's necessary.
+    duration: 7
+    terminal:
+      commands:
+        - type: "When is it okay to read an entire file into context?"
+          pause: 10
+
+  - id: summary
+    narration: |
+      Six strategies for large files.
+      Targeted reading, structural overview, search first, write scripts, use subagents, chunk refactoring.
+    duration: 8
+    terminal:
+      commands:
+        - type: "Summarize the 6 strategies for working with large files"
+          pause: 10
+
+  - id: cleanup
+    narration: |
+      Let's clean up our demo files.
+    duration: 3
+    terminal:
+      commands:
+        - type: "Delete /tmp/large_file.py and /tmp/large.log"
+          pause: 5
+
+  - id: exit_session
+    narration: |
+      Let's exit the session.
+    duration: 3
+    terminal:
+      commands:
+        - type: "/exit"
+          pause: 3
+
+  - id: outro
+    narration: |
+      You now know how to handle large files.
+      Targeted reading, scripts, and subagents keep your context clean.
+      In the next episode, we'll explore subagents in detail.
+    duration: 8
+    terminal:
+      show: false

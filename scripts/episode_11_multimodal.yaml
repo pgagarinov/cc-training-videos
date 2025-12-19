@@ -1,0 +1,236 @@
+# Episode 11: Multimodal Features - INTERACTIVE VERSION
+title: "Claude Code Tutorial - Part 11: Multimodal"
+description: "Working with images and screenshots"
+
+voice:
+  provider: edge-tts
+  name: en-GB-SoniaNeural
+  rate: "+0%"
+
+terminal:
+  width: 1200
+  height: 700
+  font_size: 18
+  theme: "Catppuccin Mocha"
+
+segments:
+  - id: intro
+    narration: |
+      Claude Code can see and analyze images.
+      Screenshots, diagrams, mockups, and error messages.
+      Let's explore multimodal capabilities.
+    duration: 8
+    terminal:
+      show: false
+
+  - id: start_session
+    narration: |
+      Let's start Claude to explore multimodal features.
+    duration: 4
+    terminal:
+      commands:
+        - type: "claude"
+          pause: 5
+
+  - id: what_claude_sees
+    narration: |
+      Claude can analyze screenshots, error messages, design mockups, architecture diagrams, and charts.
+      Visual input enhances understanding.
+    duration: 7
+    terminal:
+      commands:
+        - type: "What types of images can you analyze?"
+          pause: 10
+
+  - id: file_path_method
+    narration: |
+      The first way to provide images is by file path.
+      Reference the image in your prompt.
+    duration: 5
+    terminal:
+      commands:
+        - type: "If I had an image at /tmp/screenshot.png, how would I ask you to analyze it?"
+          pause: 8
+
+  - id: drag_drop
+    narration: |
+      You can also drag and drop images in supported terminals.
+      iTerm2, Warp, and others support this feature.
+    duration: 5
+    terminal:
+      commands:
+        - type: "How do I drag and drop images into Claude Code?"
+          pause: 8
+
+  - id: use_case_debugging
+    narration: |
+      Use case one: debugging visual issues.
+      Screenshot broken UI, ask Claude to identify the problem.
+    duration: 6
+    terminal:
+      commands:
+        - type: "How would I debug a CSS layout issue using screenshots?"
+          pause: 10
+
+  - id: use_case_errors
+    narration: |
+      Use case two: error analysis.
+      Screenshot error messages, stack traces, or console output.
+    duration: 5
+    terminal:
+      commands:
+        - type: "How do I analyze error screenshots?"
+          pause: 8
+
+  - id: use_case_design
+    narration: |
+      Use case three: design implementation.
+      Share a mockup, ask Claude to build the component.
+    duration: 6
+    terminal:
+      commands:
+        - type: "Can you implement a UI component from a design mockup image?"
+          pause: 10
+
+  - id: use_case_architecture
+    narration: |
+      Use case four: architecture understanding.
+      Share diagrams to explain data flow or system design.
+    duration: 5
+    terminal:
+      commands:
+        - type: "How would you analyze an architecture diagram?"
+          pause: 8
+
+  - id: use_case_charts
+    narration: |
+      Use case five: chart and graph analysis.
+      Claude can read and interpret visual data.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Can you analyze charts and graphs in images?"
+          pause: 8
+
+  - id: playwright_intro
+    narration: |
+      A powerful technique combines Playwright with Claude.
+      Take screenshots programmatically, analyze, fix, repeat.
+    duration: 6
+    terminal:
+      commands:
+        - type: "What is the Playwright screenshot loop technique?"
+          pause: 10
+
+  - id: playwright_workflow
+    narration: |
+      The workflow: take screenshot, Claude analyzes, fix the code, take new screenshot, repeat until done.
+    duration: 6
+    terminal:
+      commands:
+        - type: "Describe the Playwright visual debugging workflow step by step"
+          pause: 12
+
+  - id: mcp_playwright
+    narration: |
+      The Playwright MCP server makes this even easier.
+      Direct browser control without writing scripts.
+    duration: 5
+    terminal:
+      commands:
+        - type: "How does the Playwright MCP server help with visual debugging?"
+          pause: 10
+
+  - id: automated_testing
+    narration: |
+      Automate visual testing workflows.
+      Capture states, compare, report issues.
+    duration: 5
+    terminal:
+      commands:
+        - type: "How can I automate visual testing with Claude and Playwright?"
+          pause: 10
+
+  - id: best_practices_context
+    narration: |
+      When sharing images, provide context.
+      Explain what you expect versus what you see.
+    duration: 5
+    terminal:
+      commands:
+        - type: "What context should I provide when sharing screenshots?"
+          pause: 8
+
+  - id: best_practices_quality
+    narration: |
+      Image quality matters.
+      Clear screenshots work better than blurry ones.
+    duration: 5
+    terminal:
+      commands:
+        - type: "What image quality is best for analysis?"
+          pause: 6
+
+  - id: limitations
+    narration: |
+      Know the limitations.
+      Very small text may be hard to read.
+      Very large images use more context.
+    duration: 6
+    terminal:
+      commands:
+        - type: "What are the limitations of image analysis?"
+          pause: 8
+
+  - id: practical_tips
+    narration: |
+      Practical tips for multimodal work.
+      Crop to relevant area.
+      Annotate if helpful.
+      Describe what you need analyzed.
+    duration: 7
+    terminal:
+      commands:
+        - type: "Give me 5 tips for effective image analysis with Claude"
+          pause: 10
+
+  - id: supported_formats
+    narration: |
+      Claude supports common image formats.
+      PNG, JPEG, GIF, and WebP all work.
+      Screenshots from any application are supported.
+    duration: 6
+    terminal:
+      commands:
+        - type: "What image formats do you support?"
+          pause: 8
+
+  - id: context_with_images
+    narration: |
+      Images use context space.
+      A typical screenshot might use a few thousand tokens.
+      Be mindful when sharing multiple images.
+    duration: 7
+    terminal:
+      commands:
+        - type: "How much context do images use?"
+          pause: 8
+
+  - id: exit_session
+    narration: |
+      Let's exit the session.
+    duration: 3
+    terminal:
+      commands:
+        - type: "/exit"
+          pause: 3
+
+  - id: outro
+    narration: |
+      You now understand multimodal capabilities.
+      Screenshots for debugging, mockups for implementation, diagrams for understanding.
+      Combined with Playwright, visual debugging becomes powerful.
+      In the next episode, we'll create custom slash commands.
+    duration: 10
+    terminal:
+      show: false

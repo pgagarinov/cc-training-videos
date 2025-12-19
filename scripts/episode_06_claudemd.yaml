@@ -1,0 +1,260 @@
+# Episode 6: CLAUDE.md and Project Configuration - INTERACTIVE VERSION
+title: "Claude Code Tutorial - Part 6: CLAUDE.md"
+description: "Configuring Claude Code with CLAUDE.md files"
+
+voice:
+  provider: edge-tts
+  name: en-GB-SoniaNeural
+  rate: "+0%"
+
+terminal:
+  width: 1200
+  height: 700
+  font_size: 18
+  theme: "Catppuccin Mocha"
+
+segments:
+  - id: intro
+    narration: |
+      CLAUDE.md gives Claude persistent context about your project.
+      It's like a briefing document that Claude reads at the start of every session.
+      Let's learn how to create and use it effectively.
+    duration: 9
+    terminal:
+      show: false
+
+  - id: create_project
+    narration: |
+      Let's create a sample project to demonstrate.
+      We'll make a simple Python project structure.
+    duration: 5
+    terminal:
+      commands:
+        - type: "mkdir -p /tmp/myproject/src /tmp/myproject/tests"
+          pause: 2
+        - type: "ls -la /tmp/myproject"
+          pause: 3
+
+  - id: start_session
+    narration: |
+      Let's start Claude in this project directory.
+    duration: 4
+    terminal:
+      commands:
+        - type: "claude --cwd /tmp/myproject"
+          pause: 5
+
+  - id: what_is_claudemd
+    narration: |
+      CLAUDE.md is a markdown file in your project root.
+      Claude reads it automatically when you start a session.
+      It contains project information, commands, and patterns.
+    duration: 8
+    terminal:
+      commands:
+        - type: "What is CLAUDE.md and why is it important?"
+          pause: 10
+
+  - id: init_command
+    narration: |
+      The slash init command generates a CLAUDE.md file.
+      Let's ask Claude about it.
+    duration: 5
+    terminal:
+      commands:
+        - type: "What does /init do and what does it create?"
+          pause: 10
+
+  - id: create_manual
+    narration: |
+      Let's create a CLAUDE.md manually to see the structure.
+      This gives you full control over the content.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Create a CLAUDE.md file for a Python FastAPI project with sections for Overview, Commands, and Architecture"
+          pause: 15
+
+  - id: view_generated
+    narration: |
+      Let's see what was generated.
+    duration: 3
+    terminal:
+      commands:
+        - type: "Show me the CLAUDE.md file you just created"
+          pause: 8
+
+  - id: sections_overview
+    narration: |
+      A good CLAUDE.md has several sections.
+      Overview describes what the project does.
+      Commands lists how to build, test, and run.
+      Architecture explains the project structure.
+    duration: 9
+    terminal:
+      commands:
+        - type: "What sections should a comprehensive CLAUDE.md include?"
+          pause: 10
+
+  - id: add_code_patterns
+    narration: |
+      Add code patterns so Claude follows your style.
+      Templates help Claude generate consistent code.
+    duration: 6
+    terminal:
+      commands:
+        - type: "Add a Code Patterns section to CLAUDE.md with a sample FastAPI endpoint pattern"
+          pause: 12
+
+  - id: add_conventions
+    narration: |
+      Document your conventions and preferences.
+      Claude will follow these guidelines.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Add a Conventions section with rules for type hints, docstrings, and function length"
+          pause: 10
+
+  - id: test_claudemd
+    narration: |
+      Let's test that Claude reads the CLAUDE.md.
+      We'll start a fresh session and ask about the project.
+    duration: 6
+    terminal:
+      commands:
+        - type: "/clear"
+          pause: 3
+        - type: "What command runs the tests in this project?"
+          pause: 8
+
+  - id: file_hierarchy
+    narration: |
+      Claude reads CLAUDE.md from multiple locations.
+      Global settings in your home directory.
+      Project settings in the project root.
+      Subdirectory settings for specific modules.
+    duration: 9
+    terminal:
+      commands:
+        - type: "Explain the CLAUDE.md file hierarchy and precedence"
+          pause: 10
+
+  - id: global_claudemd
+    narration: |
+      Create a global CLAUDE.md for settings across all projects.
+      This goes in your home .claude directory.
+    duration: 6
+    terminal:
+      commands:
+        - type: "Where should I put a global CLAUDE.md that applies to all projects?"
+          pause: 8
+
+  - id: subdirectory_claudemd
+    narration: |
+      Subdirectory CLAUDE.md files add context for specific modules.
+      They combine with parent settings.
+    duration: 6
+    terminal:
+      commands:
+        - type: "Create a CLAUDE.md in the src directory with module-specific patterns"
+          pause: 10
+
+  - id: routing_info
+    narration: |
+      Use routing to point Claude to detailed documentation.
+      Keep CLAUDE.md concise, link to other docs for details.
+    duration: 7
+    terminal:
+      commands:
+        - type: "How do I reference external documentation in CLAUDE.md?"
+          pause: 8
+
+  - id: claude_directory
+    narration: |
+      The .claude directory stores Claude-specific settings.
+      Commands, settings, and local configuration.
+    duration: 6
+    terminal:
+      commands:
+        - type: "What goes in the .claude directory?"
+          pause: 8
+
+  - id: settings_json
+    narration: |
+      Settings.json configures Claude behavior.
+      Permissions, model preferences, and MCP servers.
+    duration: 6
+    terminal:
+      commands:
+        - type: "What settings can go in .claude/settings.json?"
+          pause: 10
+
+  - id: best_practices
+    narration: |
+      Keep CLAUDE.md under 500 lines.
+      Update it as your project evolves.
+      Include examples, not just descriptions.
+    duration: 7
+    terminal:
+      commands:
+        - type: "What are best practices for writing CLAUDE.md?"
+          pause: 10
+
+  - id: view_final
+    narration: |
+      Let's see our complete CLAUDE.md.
+    duration: 4
+    terminal:
+      commands:
+        - type: "Show me the full CLAUDE.md file"
+          pause: 10
+
+  - id: team_usage
+    narration: |
+      Commit CLAUDE.md to version control.
+      Everyone on your team benefits from the same context.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Should I commit CLAUDE.md to git? Why?"
+          pause: 8
+
+  - id: updating_claudemd
+    narration: |
+      Update CLAUDE.md as your project evolves.
+      Add new patterns when you establish them.
+      Remove outdated information.
+    duration: 6
+    terminal:
+      commands:
+        - type: "How often should I update CLAUDE.md?"
+          pause: 8
+
+  - id: exit_session
+    narration: |
+      Let's exit and clean up our demo project.
+    duration: 3
+    terminal:
+      commands:
+        - type: "/exit"
+          pause: 3
+
+  - id: cleanup
+    narration: |
+      Clean up our demo project.
+    duration: 3
+    terminal:
+      commands:
+        - type: "rm -rf /tmp/myproject"
+          pause: 2
+
+  - id: outro
+    narration: |
+      You now know how to configure projects with CLAUDE.md.
+      Create one for every project. Include commands, patterns, and conventions.
+      Claude will follow your guidelines automatically.
+      In the next episode, we'll cover effective prompting techniques.
+    duration: 10
+    terminal:
+      show: false

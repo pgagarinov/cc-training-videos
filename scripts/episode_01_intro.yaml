@@ -1,0 +1,470 @@
+# Episode 1: Introduction to Claude Code - SIMULATED VERSION
+title: "Claude Code Tutorial - Part 1: Getting Started"
+description: "Introduction to Claude Code CLI tool"
+
+voice:
+  provider: edge-tts
+  name: en-GB-SoniaNeural
+  rate: "+0%"
+
+terminal:
+  width: 1200
+  height: 700
+  font_size: 18
+  theme: "Catppuccin Mocha"
+
+segments:
+  - id: intro
+    narration: |
+      Welcome to the Claude Code tutorial series.
+      Claude Code is Anthropic's official command-line tool for working with Claude.
+      In this episode, we'll cover installation and basic usage.
+    duration: 9
+    terminal:
+      show: false
+
+  - id: check_version
+    narration: |
+      First, let's check that Claude Code is installed.
+      The version flag shows your installed version.
+    duration: 5
+    terminal:
+      simulate:
+        - type: "claude --version"
+        - enter: true
+        - output: |
+            1.0.33 (Claude Code)
+        - pause: 3
+
+  - id: help_overview
+    narration: |
+      The help flag shows all available options.
+      Let's see what commands are available.
+    duration: 6
+    terminal:
+      simulate:
+        - type: "claude --help"
+        - enter: true
+        - output: |
+            claude - Anthropic CLI for Claude
+
+            Usage: claude [options] [prompt]
+
+            Options:
+              -c, --continue      Continue previous conversation
+              -p, --print         Print mode (non-interactive)
+              --model <model>     Select model (opus, sonnet, haiku)
+              --cwd <dir>         Set working directory
+              --add-file <file>   Add file to context
+              -h, --help          Show help
+              -v, --version       Show version
+        - pause: 4
+
+  - id: start_interactive
+    narration: |
+      Let's start Claude Code. Just type claude and press enter.
+      This opens an interactive session where you can chat directly.
+    duration: 6
+    terminal:
+      simulate:
+        - clear: true
+        - type: "claude"
+        - enter: true
+        - pause: 1
+        - output: |
+
+            ╭────────────────────────────────────────────────────────────────╮
+            │ Claude Code v1.0.33                                            │
+            │ Model: claude-sonnet-4-20250514                                │
+            │ /help for commands, /exit to quit                              │
+            ╰────────────────────────────────────────────────────────────────╯
+
+            >
+        - pause: 3
+
+  - id: first_question
+    narration: |
+      Now let's ask Claude a simple question.
+      Type your question and press enter.
+    duration: 5
+    terminal:
+      simulate:
+        - type: " What is 2 plus 2?"
+        - enter: true
+        - pause: 1
+        - output: |
+
+            The answer is 4.
+
+            >
+        - pause: 3
+
+  - id: coding_question
+    narration: |
+      Claude Code excels at programming tasks.
+      Let's ask it to write some code.
+    duration: 6
+    terminal:
+      simulate:
+        - type: " Write a Python function to check if a number is prime"
+        - enter: true
+        - pause: 1
+        - output: |
+
+            def is_prime(n):
+                """Check if a number is prime."""
+                if n < 2:
+                    return False
+                for i in range(2, int(n ** 0.5) + 1):
+                    if n % i == 0:
+                        return False
+                return True
+
+            >
+        - pause: 4
+
+  - id: follow_up
+    narration: |
+      One of the key benefits of interactive mode is context.
+      Claude remembers what you've discussed.
+      Let's ask a follow-up question.
+    duration: 7
+    terminal:
+      simulate:
+        - type: " Can you add docstrings to that function?"
+        - enter: true
+        - pause: 1
+        - output: |
+
+            def is_prime(n):
+                """
+                Check if a number is prime.
+
+                Args:
+                    n: The number to check
+
+                Returns:
+                    True if n is prime, False otherwise
+                """
+                if n < 2:
+                    return False
+                for i in range(2, int(n ** 0.5) + 1):
+                    if n % i == 0:
+                        return False
+                return True
+
+            >
+        - pause: 3
+
+  - id: help_command
+    narration: |
+      Use slash help to see available commands.
+      These commands control your session.
+    duration: 5
+    terminal:
+      simulate:
+        - type: " /help"
+        - enter: true
+        - output: |
+
+            Available commands:
+              /help     - Show this help
+              /status   - Show session status
+              /model    - Change model
+              /compact  - Compact conversation
+              /clear    - Clear context
+              /exit     - Exit session
+
+            >
+        - pause: 4
+
+  - id: status_command
+    narration: |
+      The status command shows your current session information.
+      Check context usage and model selection.
+    duration: 5
+    terminal:
+      simulate:
+        - type: " /status"
+        - enter: true
+        - output: |
+
+            Session Status
+            ─────────────────────────────
+            Model:    claude-sonnet-4-20250514
+            Context:  2.1k / 200k tokens (1%)
+            Turns:    4
+
+            >
+        - pause: 4
+
+  - id: clear_demo
+    narration: |
+      The clear command resets your conversation context.
+      Use it when starting a new topic.
+    duration: 5
+    terminal:
+      simulate:
+        - type: " /clear"
+        - enter: true
+        - output: |
+
+            Context cleared.
+
+            >
+        - pause: 2
+        - type: " What function did we just discuss?"
+        - enter: true
+        - output: |
+
+            I don't have any previous context. This appears to be the
+            start of our conversation. What would you like to discuss?
+
+            >
+        - pause: 3
+
+  - id: model_command
+    narration: |
+      The model command shows or changes your AI model.
+      Different models have different capabilities.
+    duration: 5
+    terminal:
+      simulate:
+        - type: " /model"
+        - enter: true
+        - output: |
+
+            Current model: claude-sonnet-4-20250514
+
+            Available models:
+              opus   - Most capable, best for complex tasks
+              sonnet - Balanced performance (current)
+              haiku  - Fastest, best for simple tasks
+
+            >
+        - pause: 4
+
+  - id: file_operations
+    narration: |
+      Claude can read and write files in your project.
+      Let's create a simple Python file.
+    duration: 6
+    terminal:
+      simulate:
+        - clear: true
+        - output: |
+            >
+        - type: " Create a file called example.py with a fibonacci function"
+        - enter: true
+        - pause: 1
+        - output: |
+
+            I'll create example.py with a fibonacci function.
+
+            Created example.py:
+
+            def fibonacci(n):
+                """Return the nth Fibonacci number."""
+                if n <= 1:
+                    return n
+                return fibonacci(n-1) + fibonacci(n-2)
+
+            if __name__ == "__main__":
+                for i in range(10):
+                    print(f"F({i}) = {fibonacci(i)}")
+
+            >
+        - pause: 4
+
+  - id: read_file
+    narration: |
+      Claude can also read and explain existing files.
+      Let's ask about the file we just created.
+    duration: 5
+    terminal:
+      simulate:
+        - type: " Explain what example.py does"
+        - enter: true
+        - output: |
+
+            The file example.py implements a recursive Fibonacci function:
+
+            1. fibonacci(n) returns the nth Fibonacci number
+            2. Base case: returns n for n <= 1
+            3. Recursive case: returns sum of previous two numbers
+            4. Main block prints first 10 Fibonacci numbers
+
+            >
+        - pause: 4
+
+  - id: compact_demo
+    narration: |
+      The compact command compacts your conversation.
+      This reduces context usage when it gets large.
+    duration: 5
+    terminal:
+      simulate:
+        - type: " /compact"
+        - enter: true
+        - output: |
+
+            Conversation compacted. Context reduced from 3.2k to 1.1k tokens.
+
+            >
+        - pause: 3
+
+  - id: exit_session
+    narration: |
+      Use slash exit to end your session.
+      Your conversation is saved for later.
+    duration: 4
+    terminal:
+      simulate:
+        - type: " /exit"
+        - enter: true
+        - output: |
+
+            Session saved. Goodbye!
+
+            $
+        - pause: 2
+
+  - id: continue_session
+    narration: |
+      Use the dash c flag to continue your previous session.
+      Claude remembers your last conversation.
+    duration: 5
+    terminal:
+      simulate:
+        - type: " claude -c"
+        - enter: true
+        - output: |
+
+            ╭────────────────────────────────────────────────────────────────╮
+            │ Claude Code v1.0.33 - Resuming session                         │
+            ╰────────────────────────────────────────────────────────────────╯
+
+            >
+        - pause: 1
+        - type: " What file did we create earlier?"
+        - enter: true
+        - output: |
+
+            We created example.py with a recursive Fibonacci function that
+            prints the first 10 Fibonacci numbers.
+
+            >
+        - pause: 3
+        - type: " /exit"
+        - enter: true
+        - output: |
+
+            Session saved. Goodbye!
+
+            $
+        - pause: 2
+
+  - id: cwd_flag
+    narration: |
+      The cwd flag sets your working directory.
+      Claude will operate in that location.
+    duration: 5
+    terminal:
+      simulate:
+        - type: " claude --cwd /tmp"
+        - enter: true
+        - output: |
+
+            ╭────────────────────────────────────────────────────────────────╮
+            │ Claude Code v1.0.33                                            │
+            │ Working directory: /tmp                                        │
+            ╰────────────────────────────────────────────────────────────────╯
+
+            >
+        - pause: 1
+        - type: " What directory am I in?"
+        - enter: true
+        - output: |
+
+            You're working in /tmp
+
+            >
+        - type: " /exit"
+        - enter: true
+        - output: |
+
+            $
+        - pause: 2
+
+  - id: add_file_flag
+    narration: |
+      The add-file flag preloads files into context.
+      Claude will have immediate access to those files.
+    duration: 6
+    terminal:
+      simulate:
+        - type: " claude --add-file example.py"
+        - enter: true
+        - output: |
+
+            ╭────────────────────────────────────────────────────────────────╮
+            │ Claude Code v1.0.33                                            │
+            │ Added: example.py                                              │
+            ╰────────────────────────────────────────────────────────────────╯
+
+            >
+        - pause: 1
+        - type: " What function is defined in the file you have?"
+        - enter: true
+        - output: |
+
+            The file example.py defines a fibonacci() function that
+            calculates Fibonacci numbers recursively.
+
+            >
+        - type: " /exit"
+        - enter: true
+        - output: |
+
+            $
+        - pause: 2
+
+  - id: cleanup
+    narration: |
+      Let's clean up our demo files.
+    duration: 3
+    terminal:
+      simulate:
+        - type: " rm example.py"
+        - enter: true
+        - output: |
+            $
+        - pause: 2
+
+  - id: key_commands
+    narration: |
+      Here are the key commands to remember.
+      Slash help for commands, slash status for info, slash exit to quit.
+      Dash c to continue, cwd for directory, add-file for preloading.
+    duration: 9
+    terminal:
+      show: false
+
+  - id: outro
+    narration: |
+      You now know the basics of Claude Code.
+      Start Claude, ask questions, use slash commands, and exit when done.
+      In the next episode, we'll explore the interface in more detail.
+      Happy coding with Claude Code!
+    duration: 10
+    terminal:
+      show: false
+
+  - id: final_tips
+    narration: |
+      Remember, Claude Code works best when you're specific.
+      Provide context, be clear about what you want.
+      And don't forget to check your context usage with slash status.
+    duration: 8
+    terminal:
+      show: false

@@ -1,0 +1,254 @@
+# Episode 14: MCP Servers - INTERACTIVE VERSION
+title: "Claude Code Tutorial - Part 14: MCP Servers"
+description: "Extending Claude with external tools"
+
+voice:
+  provider: edge-tts
+  name: en-GB-SoniaNeural
+  rate: "+0%"
+
+terminal:
+  width: 1200
+  height: 700
+  font_size: 18
+  theme: "Catppuccin Mocha"
+
+segments:
+  - id: intro
+    narration: |
+      MCP, the Model Context Protocol, extends Claude with external tools.
+      Connect to browsers, databases, APIs, and more.
+      Let's learn how to set up and use MCP servers.
+    duration: 9
+    terminal:
+      show: false
+
+  - id: list_servers
+    narration: |
+      Use claude mcp list to see configured servers.
+      Let's check what's currently set up.
+    duration: 5
+    terminal:
+      commands:
+        - type: "claude mcp list"
+          pause: 5
+
+  - id: mcp_help
+    narration: |
+      The claude mcp command manages servers.
+      Add, remove, list, and get details.
+    duration: 5
+    terminal:
+      commands:
+        - type: "claude mcp --help"
+          pause: 6
+
+  - id: start_session
+    narration: |
+      Let's start Claude to learn more about MCP.
+    duration: 4
+    terminal:
+      commands:
+        - type: "claude"
+          pause: 5
+
+  - id: what_is_mcp
+    narration: |
+      MCP lets Claude interact with external systems.
+      An MCP server provides tools that Claude can call.
+      The server handles the actual execution.
+    duration: 8
+    terminal:
+      commands:
+        - type: "What is MCP and how does it work?"
+          pause: 10
+
+  - id: playwright_intro
+    narration: |
+      The Playwright MCP server controls a browser.
+      Navigate pages, click buttons, fill forms, take screenshots.
+    duration: 7
+    terminal:
+      commands:
+        - type: "What can the Playwright MCP server do?"
+          pause: 10
+
+  - id: browser_navigate
+    narration: |
+      With Playwright connected, Claude can navigate to URLs.
+      It sees the page structure and content.
+    duration: 6
+    terminal:
+      commands:
+        - type: "If Playwright MCP were connected, how would I navigate to a URL?"
+          pause: 8
+
+  - id: browser_click
+    narration: |
+      Claude can click elements on the page.
+      Buttons, links, form controls.
+    duration: 5
+    terminal:
+      commands:
+        - type: "How does Claude click elements with Playwright MCP?"
+          pause: 8
+
+  - id: browser_type
+    narration: |
+      Fill forms by typing into input fields.
+      Login forms, search boxes, text areas.
+    duration: 5
+    terminal:
+      commands:
+        - type: "How does Claude fill forms with Playwright MCP?"
+          pause: 8
+
+  - id: browser_screenshot
+    narration: |
+      Take screenshots for visual analysis.
+      Claude can see and analyze the result.
+    duration: 5
+    terminal:
+      commands:
+        - type: "How does Claude take screenshots with Playwright MCP?"
+          pause: 8
+
+  - id: browser_snapshot
+    narration: |
+      The snapshot tool shows page structure.
+      An accessibility tree of all elements.
+    duration: 5
+    terminal:
+      commands:
+        - type: "What does the browser snapshot show?"
+          pause: 8
+
+  - id: practical_example
+    narration: |
+      Here's a practical example.
+      Testing a login flow with Playwright.
+    duration: 6
+    terminal:
+      commands:
+        - type: "Describe how to test a login flow using Playwright MCP"
+          pause: 12
+
+  - id: mcp_status
+    narration: |
+      Check MCP status with slash mcp in a session.
+      See connected servers and available tools.
+    duration: 5
+    terminal:
+      commands:
+        - type: "/mcp"
+          pause: 6
+
+  - id: headless_mode
+    narration: |
+      Run in headless mode for server environments.
+      No visible browser window.
+    duration: 5
+    terminal:
+      commands:
+        - type: "How do I run Playwright MCP in headless mode?"
+          pause: 8
+
+  - id: other_servers
+    narration: |
+      Many other MCP servers exist.
+      Databases, cloud services, custom tools.
+    duration: 5
+    terminal:
+      commands:
+        - type: "What other MCP servers are available?"
+          pause: 10
+
+  - id: config_file
+    narration: |
+      MCP configuration lives in settings files.
+      You can view and edit it.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Where is MCP configuration stored?"
+          pause: 8
+
+  - id: project_specific
+    narration: |
+      Project-specific MCP config goes in .claude in the project.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Can I have project-specific MCP server configurations?"
+          pause: 8
+
+  - id: finding_servers
+    narration: |
+      Find more MCP servers on GitHub.
+      Anthropic maintains several official ones.
+    duration: 5
+    terminal:
+      commands:
+        - type: "Where can I find more MCP servers?"
+          pause: 8
+
+  - id: best_practices
+    narration: |
+      MCP best practices.
+      Start with one server.
+      Understand its capabilities.
+      Add more as needed.
+    duration: 7
+    terminal:
+      commands:
+        - type: "What are best practices for using MCP servers?"
+          pause: 10
+
+  - id: mcp_debugging
+    narration: |
+      Debug MCP issues with verbose output.
+      Check server logs for errors.
+    duration: 6
+    terminal:
+      commands:
+        - type: "How do I debug MCP server issues?"
+          pause: 10
+
+  - id: mcp_security
+    narration: |
+      MCP servers can access external resources.
+      Be careful with untrusted servers.
+      Review permissions before installing.
+    duration: 6
+    terminal:
+      commands:
+        - type: "What security considerations are there for MCP servers?"
+          pause: 10
+
+  - id: exit_session
+    narration: |
+      Let's exit the session.
+    duration: 3
+    terminal:
+      commands:
+        - type: "/exit"
+          pause: 3
+
+  - id: add_remove_demo
+    narration: |
+      Here's how you would add and remove an MCP server.
+    duration: 5
+    terminal:
+      commands:
+        - type: "claude mcp --help | head -20"
+          pause: 6
+
+  - id: outro
+    narration: |
+      You now understand MCP servers.
+      They extend Claude with external tools.
+      Playwright for browsers, databases, and more.
+      In the next episode, we'll compare MCP to Python libraries.
+    duration: 9
+    terminal:
+      show: false
