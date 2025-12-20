@@ -1,0 +1,1 @@
+"""MECHANISM test suite."""

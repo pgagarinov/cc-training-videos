@@ -26,6 +26,10 @@ ENV/
 env/
 .venv/
 
+# Pixi
+.pixi/
+pixi.lock
+
 # IDE
 .idea/
 .vscode/
@@ -43,9 +47,27 @@ videos/*.mkv
 videos/*.avi
 videos/*.mov
 
+# Output directory (all generated videos, audio, tapes)
+output/
+
 # Logs
 *.log
 
 # Environment variables
 .env
 .env.local
+
+# Temporary test files
+/tmp/
+*.tmp
+
+# Audio/video temporary files
+*.mp3.tmp
+*.mp4.tmp
+
+# VHS artifacts
+*.gif
+*.webm
+
+# Claude plans (local session files)
+.claude/

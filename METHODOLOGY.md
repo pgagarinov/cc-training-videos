@@ -1,5 +1,9 @@
 # Claude Code Training Video Generation - Methodology
 
+> **Note**: This document describes the original architecture. The current MECHANISM system
+> uses **real Claude sessions** (not fake/simulated) and has been significantly refactored.
+> See `CLAUDE.md` for current usage and `src/mechanism/` for implementation.
+
 ## Overview
 
 This document describes the automated system for generating tutorial videos for Claude Code. The system produces synchronized terminal recordings with text-to-speech narration and subtitles, all from declarative YAML script files.
@@ -555,6 +559,81 @@ for i, segment in enumerate(segments):
 - **FFmpeg**: https://ffmpeg.org/documentation.html
 - **SRT Format**: https://en.wikipedia.org/wiki/SubRip
 
+## Live Capture Mode
+
+In addition to the simulated mode (described above), the system supports **live capture mode** which records real Claude CLI responses.
+
+### Two-Phase Workflow
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                         LIVE CAPTURE PIPELINE                               │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+Phase 1: CAPTURE                         Phase 2: POST-PRODUCTION
+─────────────────                        ────────────────────────
+YAML Script (prompts only)               capture_manifest.json
+       │                                        │
+       ▼                                        ▼
+generate_live_vhs_tape()                 generate_audio()
+       │                                        │
+       ▼                                        ▼
+VHS + real claude CLI ──► Review ──►     narration.mp3 + subtitles.srt
+       │                                        │
+       ▼                                        ▼
+terminal_raw.mp4                         combine_video()
+capture_manifest.json                           │
+                                                ▼
+                                          final.mp4
+```
+
+### Authentication
+
+Live mode supports multiple authentication methods:
+
+1. **ANTHROPIC_API_KEY** environment variable (if set)
+2. **Claude subscription** OAuth (accessed from keychain automatically)
+
+For subscription users, no additional configuration is needed - the claude CLI uses existing authentication.
+
+### Usage
+
+```bash
+# Phase 1: Capture real Claude responses
+pixi run python generate_video.py scripts/episode_01.yaml --mode live --phase capture
+
+# [Review captured video, update YAML narration]
+
+# Phase 2: Generate final video with narration
+pixi run python generate_video.py scripts/episode_01.yaml --mode live --phase post-produce
+
+# Or run both phases with interactive pause
+pixi run python generate_video.py scripts/episode_01.yaml --mode live --phase full
+```
+
+### Output Structure (Live Mode)
+
+```
+output/episode_XX/
+├── capture/
+│   ├── terminal_raw.mp4      # Raw VHS recording with real Claude
+│   ├── capture_manifest.json # Segment metadata for post-production
+│   ├── terminal.tape         # Generated VHS tape file
+│   └── scripts/
+│       └── bashrc            # Shell configuration
+├── audio_segments/           # TTS audio files
+├── narration.mp3             # Combined narration
+├── subtitles.srt             # Timed subtitles
+└── episode_XX_name.mp4       # Final output
+```
+
+### When to Use Each Mode
+
+| Mode | Use Case |
+|------|----------|
+| **Simulated** | Scripted demos with exact, reproducible output |
+| **Live** | Real-world demos showing actual Claude behavior |
+
 ## Version History
 
 | Version | Date | Changes |
@@ -562,3 +641,6 @@ for i, segment in enumerate(segments):
 | 1.0 | 2024-12 | Initial implementation with PATH interception |
 | 1.1 | 2024-12 | Switch to bash alias approach for VHS compatibility |
 | 2.0 | 2024-12 | Narration-first flow with silence gaps for action sync |
+| 3.0 | 2024-12 | Live capture mode with real Claude CLI support |
+| 4.0 | 2024-12 | MECHANISM refactor: real Claude, per-segment audio sync |
+| 4.1 | 2024-12 | VHS Wait issues fixed: Sleep for Claude commands, Escape for interactive viewers |
